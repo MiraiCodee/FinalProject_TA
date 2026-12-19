@@ -1,0 +1,151 @@
+# =====================================================================
+#  Simulasi dua dimensi efisiensi panen kelapa sawit:
+#  S0 manual vs S1 survei drone + rute TSP
+#  SEMUA angka ada di sini. Ubah di sini, lalu: python run_all.py
+#  [A] = asumsi (belum divalidasi data lapangan)
+#  "ditetapkan pengguna" = angka yang diputuskan pemilik penelitian
+# =====================================================================
+seed: 42
+output_dir: ../hasil/run_all    # relatif terhadap folder kode/
+n_workers: 2                    # proses paralel (samakan dengan jumlah core laptop)
+
+data:
+  dir: ../data                  # relatif terhadap folder kode/ (data tidak disertakan)
+  trees_csv: tree_ground_truth.csv
+  trees_gps_csv: tree_ground_truth_gps.csv
+  sector_csv: sector_index.csv
+  sector_size_m: 50
+  tree_spacing_m: 9.0           # tanam segitiga 9 m
+  max_ripe_per_tree: 1          # maksimal 1 tandan matang per pohon
+  ripe_target_frac: null        # null = pakai data apa adanya. Mis. 0.10 = kurangi pohon matang secara acak
+                                # (seed tetap) sampai 10% dari SEMUA pohon (hanya bisa menurunkan)
+
+blocks:
+  n_cols: 5                     # 5 x 2 = 10 blok harian
+  n_rows: 2
+  target_ha: 100.0
+  tol_ha: 0.5
+  days_per_cycle: 10            # rotasi 10 hari, 1 blok per hari (tetap)
+
+detection:                      # deteksi per tandan, common random numbers
+  recall: 1.0                   # ditetapkan pengguna: batas atas teoretis
+  precision: 1.0                # ditetapkan pengguna: batas atas teoretis
+  recall_upper_bound: 1.0
+
+harvest:
+  work_hours: 7.0
+  check_s: 6                    # [A] S0: berhenti memeriksa tajuk per pohon (tidak termasuk berjalan)
+  s0_walk_mode: straight        # straight = lurus di garis tengah lorong (utama) | zigzag (sensitivitas)
+  check_smart_s: 6              # referensi "manual pintar" (garis pembanding saja)
+  confirm_s: 5                  # S1: konfirmasi di pohon target
+  harvest_min_per_tree: 5.0     # [A] potong + kumpulkan brondolan + muat
+  walk_mps: 1.0                 # [A]
+  motor_loaded_mps: 3.0         # [A]
+  motor_empty_mps: 4.0          # [A]
+  mount_s: 15                   # naik ATAU turun motor (masing-masing)
+  ride_threshold_m: 50          # pindah lebih dari 50 m memakai motor
+  motor_capacity: 12            # tandan per keranjang
+  unload_min: 3.0
+  collection_point: edge        # edge = titik kumpul di tepi blok (utama) | center (sensitivitas)
+  work_sharing: true            # berbagi beban, aturan utama untuk S0 dan S1
+  speed_cv: 0.15                # [A] koefisien variasi kecepatan antar pemanen (lognormal)
+  max_harvesters: 400
+
+plots:
+  route_days: semua             # hari yang dibuat peta rutenya: "semua" atau daftar, mis. [1]
+  detail_days: semua            # hari yang dibuat visual A (ancak), B (pembagian ancak), D (garis waktu)
+  dpi: 150
+
+tsp:
+  method: nn+2opt
+  max_rounds: 6
+  max_passes: 60
+
+s1_drone:
+  speed_mps: 2.0
+  model: "DJI Lito 1, tanpa RTK, diterbangkan pilot secara manual mengikuti jalur lorong"   # [P]
+  altitude_note: "terbang 3-5 m di antara baris (catatan, tidak memengaruhi waktu)"
+  battery_capacity_min: 25      # [A] waktu terbang efektif per baterai, sudah termasuk cadangan aman
+                                #     (spesifikasi pabrik 36 menit, ulasan lapangan 20 sampai 30 menit)
+  battery_reserve_frac: 0.0     # cadangan sudah termasuk dalam 25 menit di atas
+  turn_s: 6
+  lane_overshoot_m: 5           # putar balik di luar blok
+  rows_per_lane: 2              # 1 lorong = 2 baris (utama); 3 hanya untuk uji kelayakan 1 drone
+  cycle_min: 5.0                # mendarat + ganti baterai + lepas landas (total)
+  setup_min: 10                 # [A] persiapan awal hari (pemeriksaan sebelum terbang)
+  charge_min: 60
+  batteries_per_drone: 3        # [P] Lito 1 dibeli dengan 3 baterai
+  availability: 0.80            # [A] hanya dilaporkan; tidak dipakai menentukan jumlah drone karena ada drone cadangan
+  battery_swap_mode: in_place   # in_place (utama) | return_home (sensitivitas)
+  pilot_motor_mps: 4.0          # pilot menyusul titik pendaratan dengan motor
+  fixed_units: 2                # [P] drone aktif S1 = 2 (2 pilot); null = cari jumlah minimum
+  spare_units: 1                # [P] drone cadangan, dibeli sekali di awal, tanpa pilot
+  max_units: 6
+  survey_hours_limit: 7.0
+
+inventaris:                     # satu kali: 1 lintasan motor ber-RTK ke seluruh kebun untuk inventaris posisi pohon
+  speed_mps: 2.5                # (dipakai koreksi posisi di bagian pemetaan); nilai sama dengan kecepatan motor survei
+  setup_min: 10
+  turn_s: 10
+
+processing:                     # pengolahan citra di Google Colab Pro
+  frame_spacing_m: 2.0          # [A] 1 frame tiap 2 m lintasan
+  frame_mb: 0.5                 # [A]
+  upload_mbps: 10               # [A] internet kantor kebun
+  infer_fps: 30                 # [A] YOLOv8n + pelacakan di GPU Colab
+  overnight_limit_h: 10
+
+economics:
+  months: 12
+  months_mid: 36                # horizon 3 tahun
+  months_long: 60               # horizon 5 tahun
+  life_drone_months: 0          # [P] dimatikan: badan drone ikut diperbarui saat penggantian baterai (tidak dihitung ganda)
+  life_phone_months: 24         # [A] umur pakai ponsel navigasi (tidak berpengaruh bila harga 0)
+  cycles_per_month: 3           # panen 30 hari per bulan (akhir pekan tetap bekerja) = 30 hari-blok
+  hk_per_month: 30              # ditetapkan pengguna: hari kerja per orang per bulan (orang yang sama, 7 hari seminggu)
+  tbs_price_per_kg: 3000        # ditetapkan pengguna: harga tandan buah segar per kg
+  bunch_kg: 20                  # ditetapkan pengguna: berat tandan (tidak lebih dari 20 kg)
+  fn_loss_frac: 0.50            # [A] tandan terlewat dipanen putaran berikut, 50% nilainya hilang
+  manual_miss_frac: 0.0         # ditetapkan pengguna: pemanen manual dianggap tidak melewatkan tandan
+  no_survey_day_frac: 0.15      # [A] hari hujan/angin: S1 memakai prosedur S0
+  harvester_wage_month: 8000000 # ditetapkan pengguna
+  pilot_wage_month: 10000000    # ditetapkan pengguna
+  operator_wage_month: 5000000  # ditetapkan pengguna (operator motor inventaris posisi pohon)
+  fuel_price_per_l: 10000       # [A] bensin
+  harvester_motor_km_per_l: 35  # [A]
+  colab_month: 300000           # [A] Google Colab Pro
+  nav_phone_per_harvester: 0    # ditetapkan pengguna: pemanen memakai ponsel pribadi atau peta cetak
+  drone_unit_price: 6800000     # [P] DJI Lito 1, sudah termasuk 3 baterai
+  battery_price: 750000         # [P] harga satu baterai Lito 1: hanya dicatat di laporan, tidak masuk biaya
+  battery_model: yearly         # yearly: saat jadwal ganti baterai, tiap drone aktif dihitung beli 1 drone baru
+                                # (membawa baterai baru); drone lama menjadi cadangan
+  battery_replace_per_year: 1   # [P] setiap 12 bulan (bulan 12, 24, 36, 48; pembelian di akhir horizon tidak dihitung)
+  battery_life_cycles: 300      # [A] pembanding saja: bulan saat baterai mencapai umur ini dilaporkan
+  battery_warranty_months: 12   # [A] tidak dipakai di hasil utama
+  battery_warranty_cover_frac: 0.0  # [A] tanggungan garansi = 0 (tidak dipakai di hasil utama)
+  maintenance_frac_year: 0.10   # [A] perawatan per tahun dari harga alat
+  pilot_cert_per_person: 5600000    # [A] registrasi 0,1 + ujian 0,5 + pelatihan 5 juta (acuan PM 163/2015)
+  rtk_inventory_module: 8000000     # [A] modul RTK untuk inventaris posisi pohon (satu kali)
+  main_lens: A                  # A = jumlah orang, B = jam-orang
+  main_weather_case: flexible   # flexible | fixed_heads
+
+sensitivity:                    # nilai yang sama dengan nilai utama tidak disimulasikan ulang
+  recall: [0.90, 0.95, 0.98, 1.0]
+  precision: [0.90, 0.95, 1.0]
+  check_s: [6, 10, 15, 20, 25, 30]
+  walk_mps: [0.8, 1.0, 1.2]
+  harvest_min_per_tree: [4.0, 5.0, 6.0]
+  battery_capacity_min: [20, 30, 36]
+  no_survey_day_frac: [0.0, 0.15, 0.30]
+  tbs_price_per_kg: [2500, 3000, 3500]
+  fn_loss_frac: [0.0, 0.10, 0.25, 0.50]       # dihitung pada recall fn_loss_at_recall (pada recall 1 tidak berpengaruh)
+  fn_loss_at_recall: 0.95
+  manual_miss_frac: [0.0, 0.02, 0.04, 0.06, 0.08]
+  recall_impas_fn_loss: [0.0, 0.25, 0.50, 0.75, 1.0]   # grafik recall impas S1 terhadap nilai tandan terlewat yang hilang
+  harvester_wage_month: [5000000, 6000000, 7000000, 8000000]
+  hk_per_month: [25, 30]
+  one_drone_tests:              # uji kelayakan 1 drone (bukan skenario utama)
+    - {label: "1 drone, parameter utama", set: {}}
+    - {label: "1 drone, 3 m/s", set: {speed_mps: 3.0}}
+    - {label: "1 drone, 4 m/s", set: {speed_mps: 4.0}}
+    - {label: "1 drone, lorong 3 baris", set: {rows_per_lane: 3}}

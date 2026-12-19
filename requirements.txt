@@ -1,0 +1,8 @@
+numpy>=1.26
+scipy>=1.11
+pandas>=2.0
+matplotlib>=3.8
+pyyaml>=6.0
+opencv-python>=4.8
+ultralytics>=8.1      # YOLOv8 (deteksi live dan validasi model)
+pymavlink>=2.4        # misi waypoint ArduPilot SITL

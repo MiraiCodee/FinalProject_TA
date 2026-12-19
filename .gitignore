@@ -1,0 +1,16 @@
+# data dan hasil run (tidak disertakan di repositori)
+pemetaan/data/
+pemetaan/hasil/
+jalur_panen/data/
+jalur_panen/hasil/
+yolo_runs/
+dataset_yolo/
+dataset_test_2p0/
+pemetaan/simulasi/gazebo/sectors/
+pemetaan/simulasi/gazebo/models/*/materials/
+*.pt
+*.mp4
+*.ulg
+__pycache__/
+*.pyc
+.venv/
