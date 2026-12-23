@@ -1,5 +1,5 @@
 """Sweep range time T di calibration seeds; R dikalibrasi ulang untuk tiap T; 5 metode.
-Aturan pilih T: kriteria = rata-rata (per seed) residual Grid + Kalman real-time dan offline; terkecil;
+Aturan pilih T: rata-rata (per seed) residual Grid + Kalman real-time dan offline terkecil;
 jika beberapa T berada dalam 1 SE dari yang terkecil, dipilih T terpendek.
 Pakai: python sweep_T.py   -> ../hasil/sweep_T/ (R_T*.txt, sweep_T*.jsonl, RINGKASAN_SWEEP_T.txt)"""
 import os, sys, json
@@ -26,7 +26,7 @@ def ringkas(folder):
          "%-46s" % "T (s)" + "".join("%9g" % T for T in Ts)]
     for k, nm in (("rms", "RESIDUAL ERROR (m)"), ("R", "RECALL"), ("P", "PRECISION")):
         L += ["", nm] + ["%-46s" % n + "".join("%9.3f" % m(T, v, k) for T in Ts) for v, n in PRM.METODE.items()]
-    L += ["", "%-46s" % "kriteria (m)" + "".join("%9.3f" % krit(T)[0] for T in Ts),
+    L += ["", "%-46s" % "rata-rata Kalman RT dan offline (m)" + "".join("%9.3f" % krit(T)[0] for T in Ts),
           "%-46s" % "1 SE (m)" + "".join("%9.3f" % krit(T)[1] for T in Ts)]
     Tb = min(Ts, key=lambda T: krit(T)[0]); seri = [T for T in Ts if krit(T)[0] <= krit(Tb)[0] + krit(Tb)[1]]
     L.append("terkecil T = %g s; dalam 1 SE: %s; T terpilih = %g s" % (Tb, ", ".join("%g" % T for T in seri), min(seri)))

@@ -47,10 +47,10 @@ Letakkan gambar tekstur sendiri dengan nama `fruit_ripe.png` dan `fruit_unripe.p
 
 | File | Fungsi |
 |---|---|
-| `kode/config.py` | semua parameter (β 0,0425 /s, σ 1,5 m, range time 15 s, search range ±4,25 m, step 0,25 m, kernel 0,5 m, seed) |
+| `kode/config.py` | semua parameter (β 0,0425 /s, σ 1,5 m, range time 10 s, search range ±4,25 m, step 0,25 m, kernel 0,5 m, seed) |
 | `kode/koreksi.py` | error GPS Gauss-Markov orde 2, grid correction per range time, Kalman filter, 5 metode, evaluasi |
 | `kode/kalibrasi_R.py` | kalibrasi measurement noise R dari calibration seeds 2026–2035 |
-| `kode/sweep_T.py` | pemilihan range time T (10–45 s) |
+| `kode/sweep_T.py` | pemilihan range time T (5–30 s): rata-rata residual error Kalman terkecil, aturan 1 SE |
 | `kode/uji_final.py` | uji 5 metode pada test seeds 1000–1029 |
 | `kode/ringkas.py` | rata-rata ± SD dan jumlah seed menang |
 | `model_error_gps/pilih_model_error.m` | pemilihan model error GPS dari log PX4 drone diam |
@@ -61,8 +61,9 @@ Lima metode: No correction, Grid correction (real-time dan offline), Grid correc
 cd pemetaan/kode
 export AREA_SECTORS=2
 python kalibrasi_R.py        # -> ../hasil/R_final.txt
-python uji_final.py          # -> ../hasil/semua.jsonl
+python uji_final.py          # -> ../hasil/semua.jsonl (T = 10 s, R = 0,1647 m²)
 python ringkas.py            # -> ../hasil/RINGKASAN_UJI.txt
+python sweep_T.py            # -> ../hasil/sweep_T/RINGKASAN_SWEEP_T.txt
 ```
 
 Data yang dibutuhkan (tidak disertakan) di `pemetaan/data/`: `data_acuan/log_live.jsonl` (rekaman terbang acuan),

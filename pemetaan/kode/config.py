@@ -6,7 +6,7 @@ BETA = 0.0425        # 1/s  dari log PX4 drone diam (segmen diam terpanjang, 324
 SIGMA = 1.5          # m    akurasi horizontal hover DJI Lito 1 (±1,5 m)
 
 # --- grid correction ---
-RANGE_TIME = 15.0    # s    panjang range time T, dipilih dengan sweep T
+RANGE_TIME = 10.0    # s    panjang range time T, dipilih dengan sweep T
 RENTANG = 4.25       # m    search range ±
 LANGKAH = 0.25       # m    grid step
 KERNEL = 0.5         # m    lebar kernel Gaussian score
@@ -22,7 +22,7 @@ SEED_KALIBRASI = list(range(2026, 2036))   # 10 seed: kalibrasi R dan sweep T
 SEED_UJI = list(range(1000, 1030))         # 30 seed: uji akhir
 
 # --- sweep T ---
-SWEEP_T = [10, 15, 20, 25, 30, 35, 40, 45]
+SWEEP_T = [5, 10, 15, 20, 25, 30]
 
 METODE = {
     "no_correction": "No correction",
