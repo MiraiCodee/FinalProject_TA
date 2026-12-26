@@ -14,7 +14,7 @@ os.makedirs(R.OUT, exist_ok=True)
 CSV_PATH = f"{R.OUT}/sector_0_uav_trajectory.csv"
 PNG_PATH = f"{R.OUT}/sector_0_planned_vs_actual.png"
 
-# ---- GERBANG: geometri harus PASS sebelum menyentuh ArduPilot ----
+# cek geometri dulu
 if not R.validate_geometry():
     sys.exit("STATUS: FAIL. Tandan belum tegak lurus rute. Tidak lanjut ke ArduPilot.")
 
@@ -61,7 +61,7 @@ def ll(x, y):   # x timur, y utara (world Gazebo) -> lat/lon
 
 
 def set_param(name, value, tries=8):
-    # kirim, tunggu PARAM_VALUE, ulangi sampai nilai terbaca balik sama
+    # kirim ulang sampai nilai sama
     for _ in range(tries):
         m.mav.param_set_send(m.target_system, 1,
                              name.encode(), value, M.MAV_PARAM_TYPE_REAL32)
@@ -95,7 +95,7 @@ def drain(sec):
 
 
 m.mav.mission_clear_all_send(m.target_system, m.target_component)
-drain(2.0)   # buang MISSION_ACK sisa dari perintah clear (penyebab misi kosong sebelumnya)
+drain(2.0)   # buang MISSION_ACK sisa
 m.mav.mission_count_send(m.target_system, m.target_component, len(items))
 sent, t_up = set(), time.time()
 while len(sent) < len(items):
@@ -110,7 +110,7 @@ ack = m.recv_match(type="MISSION_ACK", blocking=True, timeout=5)
 if ack is None or ack.type != 0:
     sys.exit(f"Upload misi ditolak, ACK = {None if ack is None else ack.type}")
 
-# verifikasi: baca ulang jumlah item langsung dari ArduPilot
+# cek jumlah item misi
 m.mav.mission_request_list_send(m.target_system, m.target_component)
 cnt = m.recv_match(type="MISSION_COUNT", blocking=True, timeout=5)
 if cnt is None or cnt.count != len(items):
@@ -206,7 +206,7 @@ finally:
         w.writerows(rows)
     print("Trajectory disimpan:", CSV_PATH, f"({len(rows)} baris)")
 
-# ---- EVALUASI: rencana vs aktual ----
+# rencana vs aktual
 if rows:
     xs = np.array([r[1] for r in rows])
     ys = np.array([r[2] for r in rows])

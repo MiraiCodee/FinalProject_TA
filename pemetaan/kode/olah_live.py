@@ -1,13 +1,6 @@
 #!/usr/bin/env python3
-"""Olah rekaman terbang setelah terbang (tanpa Gazebo, tanpa menjalankan YOLO ulang).
-
-Membaca log_live.jsonl yang ditulis `pipeline_sawit.py live` (pose drone + deteksi YOLO per frame).
-
-  python olah_live.py FOLDER_LIVE [--setiap 1]     hitung ulang pemetaan tanpa error: metrik pohon, peta, CSV
-
-Perlu: export AREA_SECTORS=2
-Penilaian: pohon yang ditandai siap dibandingkan dengan database pohon (ripe_fruits > 0).
-"""
+"""Olah ulang rekaman terbang tanpa Gazebo.
+Pakai: python olah_live.py FOLDER_LIVE"""
 import argparse, json, math, os, sys
 import numpy as np
 
@@ -16,7 +9,7 @@ import pipeline_sawit as P
 
 
 class LogDetector:
-    """Mengembalikan deteksi YOLO yang tersimpan di log (YOLO tidak dijalankan ulang)."""
+    """Deteksi YOLO dari log."""
     def __init__(self, recs):
         self.d = {r["name"]: r["dets"] for r in recs}
 
@@ -33,7 +26,7 @@ def muat(folder, setiap):
         try:
             recs.append(json.loads(line))
         except Exception:
-            pass                       # baris terakhir bisa terpotong kalau proses dihentikan paksa
+            pass                       # baris terakhir bisa terpotong
     if not recs:
         sys.exit("log kosong")
     return recs[::setiap]
@@ -47,8 +40,7 @@ def parameter(a):
 
 
 def kumpulkan_sinar(rows, recs, db, par, jarak_maks):
-    """Untuk tiap deteksi: waktu, arah mendatar ray (ux, uy), dan jarak tegak lurus ray ke
-    tiap batang pohon di depan kamera. Hanya memakai pose drone dan peta pohon."""
+    """Ray tiap deteksi ke batang pohon."""
     out = []
     for row, r in zip(rows, recs):
         if not r["dets"]:

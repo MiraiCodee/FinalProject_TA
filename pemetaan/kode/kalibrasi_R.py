@@ -1,7 +1,5 @@
-"""Kalibrasi measurement noise R untuk Kalman filter (calibration seeds di config.SEED_KALIBRASI).
-Per seed: residual tiap range time r = rata-rata error GPS sebenarnya di range time itu + hasil grid
-(hasil grid = -error jika sempurna); mad2 = (1,4826 * MAD(r))^2 dari sumbu x dan y. R = median mad2 atas seed.
-Pakai: python kalibrasi_R.py [--T 10]   -> ../hasil/R_final.txt"""
+"""Kalibrasi R Kalman dari calibration seeds.
+Pakai: python kalibrasi_R.py [--T 10]"""
 import os, sys, json, argparse
 from multiprocessing import Pool
 import numpy as np

@@ -1,7 +1,5 @@
-"""Konversi koordinat lokal (x, y dalam meter) <-> lat/lon, dan penambahan kolom GPS pada data pohon.
-Pakai:  python geo_tools.py build
-Asal koordinat lokal (x=0, y=0) diturunkan dari trajectory hasil misi ArduPilot, jadi GPS pohon
-berada dalam kerangka yang sama dengan GPS simulasi UAV."""
+"""Konversi x, y lokal ke lat/lon.
+Pakai: python geo_tools.py build"""
 import csv, json, math, os, statistics, sys
 
 _PEM = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # folder pemetaan/

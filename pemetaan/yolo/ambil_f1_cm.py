@@ -1,4 +1,4 @@
-"""Puncak kurva F1 dan confusion matrix dari yolo val best.pt (tanpa melatih). Letak data sama dengan val_metrik.py."""
+"""F1 puncak dan confusion matrix best.pt."""
 import json, os
 import numpy as np
 from ultralytics import YOLO
@@ -15,7 +15,7 @@ for name, data in [("val_dataset_yolo", f"{R}/dataset_yolo/data.yaml"),
     i = int(y.argmax())
     per = {m.names[int(c)]: dict(f1_maks=round(float(f1[j].max()), 4), conf=round(float(px[f1[j].argmax()]), 3))
            for j, c in enumerate(m.box.ap_class_index)}
-    cm = m.confusion_matrix.matrix.astype(int).tolist()  # baris = prediksi, kolom = sebenarnya; indeks terakhir = background
+    cm = m.confusion_matrix.matrix.astype(int).tolist()  # baris prediksi, kolom asli, terakhir background
     out[name] = dict(f1_semua_kelas=round(float(y[i]), 4), conf_puncak=round(float(px[i]), 3), per_kelas=per,
                      confusion_matrix_baris_prediksi_kolom_sebenarnya=cm, urutan=list(m.names.values()) + ["background"])
 json.dump(out, open(f"{O}/f1_dan_confusion.json", "w"), indent=2, ensure_ascii=False)

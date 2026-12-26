@@ -1,27 +1,26 @@
-"""Parameter koreksi posisi GPS untuk pemetaan pohon sawit.
-Semua skrip di folder ini membaca angka dari file ini."""
+"""Parameter koreksi posisi GPS."""
 
-# --- error GPS (model simulasi Gauss-Markov orde 2, per sumbu) ---
-BETA = 0.0425        # 1/s  dari log PX4 drone diam (segmen diam terpanjang, 324 s)
-SIGMA = 1.5          # m    akurasi horizontal hover DJI Lito 1 (±1,5 m)
+# error GPS (GM2, per sumbu)
+BETA = 0.0425        # 1/s  dari log PX4 drone diam
+SIGMA = 1.5          # m    akurasi hover DJI Lito 1
 
-# --- grid correction ---
-RANGE_TIME = 10.0    # s    panjang range time T, dipilih dengan sweep T
+# grid correction
+RANGE_TIME = 10.0    # s    range time T, hasil sweep T
 RENTANG = 4.25       # m    search range ±
 LANGKAH = 0.25       # m    grid step
-KERNEL = 0.5         # m    lebar kernel Gaussian score
-MIN_DET = 30         # jumlah deteksi minimal per range time
-JARAK_MAKS = 25.0    # m    jarak ray maksimum ke batang pohon
+KERNEL = 0.5         # m    kernel Gaussian
+MIN_DET = 30         # deteksi minimal per range time
+JARAK_MAKS = 25.0    # m    jarak ray maksimum ke batang
 
-# --- Kalman filter ---
-BATAS_LONCATAN = 3.0 # m    (2 sigma) jika puncak grid berjarak >= batas ini dari prediksi Kalman, cari ulang puncak lokal
-FILE_R = "R_final.txt"   # measurement noise R (m^2 per sumbu), ditulis oleh kalibrasi_R.py
+# Kalman filter
+BATAS_LONCATAN = 3.0 # m    batas loncatan, cari ulang lokal
+FILE_R = "R_final.txt"   # R (m^2 per sumbu), dari kalibrasi_R.py
 
-# --- seed ---
+# seed
 SEED_KALIBRASI = list(range(2026, 2036))   # 10 seed: kalibrasi R dan sweep T
 SEED_UJI = list(range(1000, 1030))         # 30 seed: uji akhir
 
-# --- sweep T ---
+# sweep T
 SWEEP_T = [5, 10, 15, 20, 25, 30]
 
 METODE = {

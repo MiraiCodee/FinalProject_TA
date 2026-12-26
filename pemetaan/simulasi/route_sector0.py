@@ -1,7 +1,5 @@
-"""Sumber tunggal: rute UAV (waypoint), arah tandan, validasi geometri, plot sektor 0.
-Urutan: waypoint -> arah rute -> putar 90 derajat -> arah tandan.
-Pakai: python route_sector0.py validate | plot
-"""
+"""Rute UAV, arah tandan, dan validasi sektor 0.
+Pakai: python route_sector0.py validate | plot"""
 import csv
 import math
 import os
@@ -17,15 +15,15 @@ TREE_SPACING = 9.0
 ROW = TREE_SPACING * math.sqrt(3.0) / 2.0     # 7.794 m, sama dengan generator
 SECTOR_SIZE = 50.0
 SPAWN = (-7.0, ROW / 2.0)                      # posisi awal Iris di world
-N_LANES = 4   # tiap lorong menutup 2 baris; 4 lorong = 7 baris sektor 0 (maksimum 4)
-LIMIT_MIN, LIMIT_MAX = -8.0, 58.0   # batas aman UAV (termasuk area putar balik di luar tanah)
+N_LANES = 4   # 2 baris per lorong, 4 lorong
+LIMIT_MIN, LIMIT_MAX = -8.0, 58.0   # batas aman UAV
 X_EAST, X_WEST = 45.0, 9.0                     # ujung lorong = celah baris ganjil
 X_GAP_EVEN_EAST, X_GAP_EVEN_WEST = 40.5, 4.5   # celah baris genap
 X_OUT_EAST, X_OUT_WEST = 55.0, -5.0      # putar balik di luar sektor
 X_LAND_EAST, X_LAND_WEST = 40.5, 4.5    # ujung lorong terakhir (di dalam tanah)
 ALT = 5.0
-TOL_DEG = 1.0               # spesifikasi: 89 sampai 91 derajat (dipakai untuk yaw SDF)
-TOL_TREE_DEG = 3.0          # toleransi estimasi per tandan dari posisi buah (jitter ±0,025 m)
+TOL_DEG = 1.0               # 89 sampai 91 derajat
+TOL_TREE_DEG = 3.0          # toleransi per tandan
 
 
 def unit(v):
@@ -38,10 +36,7 @@ def perpendicular(d):
 
 
 def build_route():
-    """Tiap lorong menutup 2 baris pohon (kamera lurus melihat kiri dan kanan).
-    Putar balik dilakukan di luar sektor (x = -5 dan x = 55), jadi di dalam kebun hanya ada
-    garis lurus lorong. Lorong terakhir berhenti di dalam tanah lalu mendarat
-    (kalau lorong terakhir di luar tanah, y > 49, turun dulu ke y = 49)."""
+    """Lorong rute, 2 baris per lorong."""
     pts, seg = [(SPAWN[0], ROW * 0.5)], []
     east = True
     for k in range(N_LANES):
@@ -69,7 +64,7 @@ def route_dir(pts, i):
 
 
 def bunch_yaw_rad():
-    """Yaw tandan: sumbu lebar tandan = arah rute lorong pertama diputar +90 derajat."""
+    """Yaw tandan."""
     pts, seg = build_route()
     d = route_dir(pts, seg.index("lane"))
     b = perpendicular(d)
@@ -91,7 +86,7 @@ def load_sector0():
 
 
 def bunch_axis(fruit_list):
-    """Sumbu lebar tandan dari POSISI BUAH (sumbu utama sebaran xy), bukan dari angka yaw."""
+    """Sumbu tandan dari posisi buah."""
     p = np.array([(x, y) for x, y, _ in fruit_list])
     p = p - p.mean(axis=0)
     w, v = np.linalg.eigh(np.cov(p.T))
@@ -107,8 +102,8 @@ def validate_geometry(verbose=True):
     def ang(d, a):
         return math.degrees(math.acos(min(1.0, abs(float(np.dot(d, a))))))
 
-    # (1) Geometri sebenarnya di SDF: yaw yang dipakai tiap buah di Gazebo
-    sdf_path = os.path.join(_PEM, "simulasi", "gazebo", "sectors", "S_000_000.sdf")   # dibuat oleh generate_farm_v2.py
+    # (1) yaw tandan di SDF
+    sdf_path = os.path.join(_PEM, "simulasi", "gazebo", "sectors", "S_000_000.sdf")
     if not os.path.exists(sdf_path):
         print("S_000_000.sdf tidak ada. Jalankan generator dulu.")
         return False
@@ -127,7 +122,7 @@ def validate_geometry(verbose=True):
     angle_ref = ang(d0, mean_axis)
     ok_sdf = abs(angle_ref - 90.0) <= TOL_DEG and s_min >= 90.0 - TOL_DEG
 
-    # (2) Pemeriksaan silang dari posisi buah di CSV (sumbu utama sebaran xy per pohon)
+    # (2) cek silang dari posisi buah
     trees, fruits = load_sector0()
     axes = [bunch_axis(f) for f in fruits.values() if len(f) >= 3]
     p_angles = [ang(d, a) for _, d in lanes for a in axes]

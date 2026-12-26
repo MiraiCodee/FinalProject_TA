@@ -1,4 +1,4 @@
-"""Grafik PNG untuk laporan (statis, siap tempel ke Bab 4)."""
+"""Grafik PNG."""
 import matplotlib
 
 matplotlib.use("Agg")
@@ -22,7 +22,7 @@ def _save(fig, path):
 
 
 def daily_comparison(days, path, recall=1.0, precision=1.0):
-    """days: DataFrame per hari dengan kolom N0,N1,ph0,ph1."""
+    """Pemanen dan jam-orang per hari."""
     fig, axs = plt.subplots(2, 1, figsize=(9, 6.2), sharex=True)
     x = days["hari"].to_numpy()
     w = 0.38
@@ -43,7 +43,7 @@ def daily_comparison(days, path, recall=1.0, precision=1.0):
 
 
 def time_decomposition(comp, survey_h, path):
-    """comp: {scen: {komponen: jam-orang total 10 hari}}; survey_h: {scen: jam-orang survei}."""
+    """Komponen jam-orang per skenario."""
     keys = ["jalan", "motor", "naik_turun", "cek", "panen", "bongkar"]
     nice = {"jalan": "jalan kaki", "motor": "naik motor", "naik_turun": "naik dan turun motor",
             "cek": "memeriksa pohon", "panen": "panen", "bongkar": "bongkar di titik kumpul", "survei": "survei"}
@@ -108,8 +108,7 @@ def cumulative(econ, path, title, key="cum"):
 
 
 def per_year(econ, path):
-    """Penghematan bersih per tahun vs S0 (Rp juta); negatif = lebih mahal dari S0.
-    Tahun 1 memuat modal awal; pembelian ulang alat tampak di tahun terkait."""
+    """Hemat bersih per tahun vs S0."""
     n = len(econ["S0"]["per_year"])
     yrs = np.arange(1, n + 1)
     fig, ax = plt.subplots(figsize=(8, 4.2))
@@ -131,7 +130,7 @@ def per_year(econ, path):
 
 
 def tornado(rows, path, title, horizon=60):
-    """rows: list (label, low_val, high_val, base) dalam Rp juta (penghematan bersih pada horizon)."""
+    """Grafik tornado."""
     rows = sorted(rows, key=lambda r: abs(r[2] - r[1]))
     base = rows[0][3] if rows else 0
     fig, ax = plt.subplots(figsize=(10.5, 0.42 * len(rows) + 1.6))
@@ -152,7 +151,7 @@ def tornado(rows, path, title, horizon=60):
 
 
 def check_sweep(xs, n0, n1, c0, c1, be1, base_x, path, horizon=60):
-    """Grafik utama: waktu cek manual vs pemanen dan biaya total pada horizon (dua panel, tanpa sumbu ganda)."""
+    """Waktu cek vs pemanen dan biaya."""
     fig, axs = plt.subplots(1, 2, figsize=(10, 4))
     ax = axs[0]
     ax.plot(xs, n0, "-o", color=COL["S0"], lw=2, ms=5, label=LBL["S0"])
@@ -182,7 +181,7 @@ def check_sweep(xs, n0, n1, c0, c1, be1, base_x, path, horizon=60):
 
 
 def sensitivity_panels(panels, path):
-    """panels: list (judul, xs, {scen: ys}, base_x)."""
+    """Panel sensitivitas."""
     n = len(panels)
     cols = 3
     rows = int(np.ceil(n / cols))
@@ -207,8 +206,7 @@ def sensitivity_panels(panels, path):
 
 
 def recall_impas_vs_loss(df, path):
-    """Recall impas S1 terhadap nilai tandan terlewat yang hilang; satu garis per horizon (60 dan 12 bulan).
-    df: kolom fn_loss_frac, horizon_bulan, recall_impas (kosong bila tidak ada titik impas), rentang_recall_min."""
+    """Recall impas S1."""
     fig, ax = plt.subplots(figsize=(8, 4.2))
     style = {60: dict(color=COL["S1"], ls="-", marker="o"), 12: dict(color=MUTED, ls="--", marker="s")}
     lo = float(df.rentang_recall_min.min())
@@ -234,7 +232,7 @@ def recall_impas_vs_loss(df, path):
 
 
 def manual_miss(xs, net60, net12, path):
-    """Hemat bersih S1 terhadap fraksi tandan terlewat oleh pemanen manual (60 bulan utama, 12 bulan pembanding)."""
+    """Hemat S1 vs tandan terlewat S0."""
     fig, ax = plt.subplots(figsize=(8, 4.2))
     x = np.asarray(xs, float) * 100
     ax.plot(x, np.asarray(net60) / 1e6, "-o", color=COL["S1"], lw=2, ms=5, label="60 bulan")

@@ -5,28 +5,28 @@ import csv
 import random
 from pathlib import Path
 
-# ============ KONFIGURASI ============
+# KONFIGURASI
 FARM_AREA_HA = 1000.0
 FARM_SIDE_M = math.sqrt(FARM_AREA_HA * 10000.0)
 TREE_SPACING = 9.0
 ROW_SPACING = TREE_SPACING * math.sqrt(3.0) / 2.0
-MIXED_TREE_RATIO = 0.20        # 20% pohon punya buah matang
+MIXED_TREE_RATIO = 0.20        # 20% pohon berbuah matang
 MIN_FRUITS, MAX_FRUITS = 6, 8
 SECTOR_SIZE = 50.0
 RANDOM_SEED = 42
 
 TREE_HEIGHT = 5.0
-TREE_Z = TREE_HEIGHT / 2.0     # sesuaikan dengan hasil cek model.sdf
-CLUSTER_BASE_Z = 6.65          # sesuaikan dengan hasil cek model.sdf
+TREE_Z = TREE_HEIGHT / 2.0     # cek model.sdf
+CLUSTER_BASE_Z = 6.65          # cek model.sdf
 FRUIT_LAYER_HEIGHT = 0.55
 FRUIT_HORIZONTAL_SPACING = 0.70
 FRONT_OFFSET = 0.45
 POSITION_JITTER = 0.025
 
-# ARAH TANDAN
-CLUSTER_ORIENTATION = "fixed"   # "fixed" = semua searah, "random" = acak penuh
-CAMERA_VIEW_DEG = -90.0         # arah pandang kamera di world: 0=+X, 90=+Y, -90=-Y
-YAW_JITTER_DEG = 0.0            # variasi kecil di sekitar arah tetap (derajat)
+# arah tandan
+CLUSTER_ORIENTATION = "fixed"   # fixed atau random
+CAMERA_VIEW_DEG = -90.0         # arah pandang kamera: 0=+X, 90=+Y
+YAW_JITTER_DEG = 0.0            # variasi kecil (derajat)
 
 PEMETAAN = Path(__file__).resolve().parent.parent      # folder pemetaan/
 SECTOR_DIR = PEMETAAN / "simulasi" / "gazebo" / "sectors"
@@ -40,12 +40,12 @@ UNRIPE_MODEL = "model://palm_fruit_unripe"
 
 random.seed(RANDOM_SEED)
 
-# Arah tandan diturunkan dari rute UAV (waypoint), diputar 90 derajat
+# arah tandan dari rute UAV
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from route_sector0 import bunch_yaw_rad
 BUNCH_YAW = bunch_yaw_rad()
 
-# ============ POSISI POHON (pola segitiga) ============
+# POSISI POHON (pola segitiga)
 trees = []
 tree_id = 0
 y = 0.0
@@ -71,7 +71,7 @@ for t in trees:
     t["sector"] = get_sector(t["x"], t["y"])
     by_sector.setdefault(t["sector"], []).append(t)
 
-# ============ KUOTA POHON CAMPURAN (tepat 30% total) ============
+# KUOTA POHON CAMPURAN (tepat 30% total)
 target_total = int(math.floor(MIXED_TREE_RATIO * len(trees) + 0.5))
 quota = {}
 fracs = []
@@ -87,7 +87,7 @@ for key, lst in by_sector.items():
     for t in random.sample(lst, min(quota[key], len(lst))):
         t["mixed"] = True
 
-# ============ TEMPLATE TANDAN ============
+# TEMPLATE TANDAN
 CLUSTER_TEMPLATES = {
     6: [(0.00, 0.00), (-0.50, -1.00), (0.50, -1.00),
         (-1.00, -2.00), (0.00, -2.00), (1.00, -2.00)],
@@ -97,7 +97,7 @@ CLUSTER_TEMPLATES = {
         (1.00, -1.00), (-1.00, -2.00), (0.00, -2.00), (1.00, -2.00)],
 }
 
-# ============ GENERATE BUAH ============
+# GENERATE BUAH
 fruit_id = 0
 total_ripe = 0
 total_unripe = 0
@@ -114,14 +114,14 @@ for tree in trees:
     random.shuffle(classes)
     template = CLUSTER_TEMPLATES[n_fruits]
 
-    # ARAH TANDAN ACAK PENUH mengelilingi batang
+    # arah tandan acak
     if CLUSTER_ORIENTATION == "random":
         cluster_yaw = random.uniform(-math.pi, math.pi)
     else:
-        # normal tandan (sumbu +Y lokal) diarahkan berlawanan dengan arah pandang kamera
+        # tandan menghadap kamera
         cluster_yaw = math.radians(CAMERA_VIEW_DEG + 90.0) + math.radians(
             random.uniform(-YAW_JITTER_DEG, YAW_JITTER_DEG))
-    cluster_yaw = BUNCH_YAW   # tegak lurus rute UAV (menimpa pilihan arah sebelumnya)
+    cluster_yaw = BUNCH_YAW   # tegak lurus rute UAV
     cos_yaw = math.cos(cluster_yaw)
     sin_yaw = math.sin(cluster_yaw)
 
@@ -152,12 +152,12 @@ for tree in trees:
     tree["total"] = n_fruits
     tree["yaw"] = cluster_yaw
 
-# Pengecekan aturan
+# cek aturan
 assert all(t["ripe_count"] == 0 for t in trees if not t["mixed"])
 assert all(1 <= t["ripe_count"] < t["total"] for t in trees if t["mixed"])
 
 
-# ============ TULIS SDF PER SEKTOR ============
+# TULIS SDF PER SEKTOR
 def write_include(uri, name, x, y, z, yaw=0.0):
     return f"""    <include>
       <uri>{uri}</uri>
@@ -215,7 +215,7 @@ for (sx, sy), sector_trees in by_sector.items():
                                       fr["x"], fr["y"], fr["z"], fr["yaw"]))
         f.write('\n  </world>\n</sdf>\n')
 
-# ============ CSV ============
+# CSV
 with open(DATA_DIR / "ground_truth.csv", "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["fruit_id", "tree_id", "class", "x", "y", "z", "yaw"])

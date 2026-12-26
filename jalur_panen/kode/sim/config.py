@@ -1,4 +1,4 @@
-"""Membaca config.yaml dan membuat salinan dengan parameter diganti (untuk sensitivitas)."""
+"""Baca config.yaml."""
 import copy
 from pathlib import Path
 
@@ -19,7 +19,7 @@ def load_config(path=None):
 
 
 def with_override(cfg, **dotted):
-    """with_override(cfg, **{"harvest.check_s": 20}) -> salinan baru."""
+    """Salinan config dengan parameter diganti."""
     c = copy.deepcopy(cfg)
     for key, val in dotted.items():
         node = c

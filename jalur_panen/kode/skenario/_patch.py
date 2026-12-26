@@ -1,12 +1,4 @@
-"""Patch untuk run_final.py (dipasang saat runtime, modul sim/ tidak diubah).
-
-1. Pohon matang Bernoulli per pohon: p(T) = 0,166 x T / 10, maks 1 tandan per pohon.
-   Undian u ~ U(0,1) per pohon dengan rng [seed, 2026] (seed bawaan run_final = 144) (tidak bergantung T), pohon matang = u < p(T).
-   Jadi himpunan pohon matang bersarang antar T (common random numbers) dan sama untuk S0 dan S1.
-2. Titik kumpul: 8 titik tetap per blok. x = tepi kiri / kanan bbox pohon blok,
-   y = ymin + (1/8, 3/8, 5/8, 7/8) x tinggi bbox pohon blok. Dipilih titik terdekat ke
-   first_pt (S0) atau ke rata-rata pts (S1).
-"""
+"""Patch run_final: pohon matang Bernoulli dan 8 titik kumpul."""
 import math
 import sys
 from pathlib import Path
@@ -19,7 +11,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 GRID = {7: (7, 1), 8: (4, 2), 9: (3, 3), 10: (5, 2)}
-GRID_JALUR = {7: (7, 1), 8: (8, 1), 9: (9, 1), 10: (10, 1)}   # percobaan --grid jalur (aturan B: T kolom x 1 baris)
+GRID_JALUR = {7: (7, 1), 8: (8, 1), 9: (9, 1), 10: (10, 1)}   # grid jalur: T kolom x 1 baris
 P_BASE = 0.166
 Y_FRACS = (1 / 8, 3 / 8, 5 / 8, 7 / 8)
 
@@ -54,7 +46,7 @@ def p_ripe(T):
 
 
 def bernoulli_ripe(df, T, seed):
-    """Set ulang ripe / ripe_bunches secara Bernoulli per pohon (urutan baris CSV)."""
+    """Pohon matang Bernoulli per pohon."""
     df = df.copy()
     u = np.random.default_rng([int(seed), 2026]).random(len(df))
     ripe = u < p_ripe(T)
@@ -71,7 +63,7 @@ def make_bernoulli_loader(orig, T, seed):
 
 
 def block_points(block):
-    """8 titik kumpul tetap (x, y) untuk satu blok, urutan: kiri y1..y4, kanan y1..y4."""
+    """8 titik kumpul per blok."""
     t = block.trees
     xmin, xmax = float(t.x.min()), float(t.x.max())
     ymin, ymax = float(t.y.min()), float(t.y.max())
@@ -95,7 +87,7 @@ def collection_point_8(block, pts, mode, first_pt=None):
 
 
 def install(T, seed, run_all_module=None):
-    """Pasang semua patch. Harus dipanggil SEBELUM Pool dibuat (start method fork)."""
+    """Pasang semua patch (sebelum Pool dibuat)."""
     import sim.field
     import sim.harvest
     orig = getattr(sim.field.load_trees, "__wrapped__", sim.field.load_trees)
@@ -116,13 +108,9 @@ def write_points_csv(blocks, path):
     pd.DataFrame(rows).to_csv(path, index=False)
 
 
-# ---------------------------------------------------------------- varian: pohon matang di S0 diperiksa lebih lama
+# varian: pohon matang S0 diperiksa lebih lama
 def install_s0_ripe_extra(extra_s):
-    """S0: pohon matang mendapat tambahan extra_s detik (mis. 9 - check_s = 6 s) sebelum dipanen.
-    Di simulate() (sim/harvest.py:142-154) setiap stop S0 mendapat dwell = check_s, lalu pohon matang dipanen.
-    Tambahan dipasang dengan menaikkan harvest_min_per_tree HANYA pada Ctx S0 (dwell_kind = SEG_CHECK),
-    jadi total waktunya sama persis (keduanya dibagi faktor kecepatan), hanya tercatat di komponen 'panen'.
-    S1 (dwell_kind = SEG_CONFIRM) tidak berubah."""
+    """Varian: pohon matang S0 diperiksa lebih lama."""
     if not extra_s:
         return
     import sim.blocksim
@@ -142,7 +130,7 @@ def install_s0_ripe_extra(extra_s):
     sim.blocksim.Ctx = CtxS0RipeExtra       # blocksim memakai nama hasil from-import
 
 
-# ---------------------------------------------------------------- varian: jeda koordinasi saat saling bantu
+# varian: jeda koordinasi
 _DELAY = {"fixed_s": 0.0, "uniform_s": None, "per_method_s": None, "seed": 0, "reg": {}, "rng": None, "log": []}
 
 
@@ -151,15 +139,7 @@ def _dkey(ctx, stops):
 
 
 def install_coord_delay(delay_min=0.0, uniform_min=None, seed=0, per_method_min=None):
-    """Saling bantu dengan jeda koordinasi: setiap pindahan bantu menambah jeda D (menganggur/koordinasi) tepat sebelum
-    pemanen A mulai bergerak ke pohon pertama yang diambil dari ancak B.
-    - delay_min: D tetap (menit), atau
-    - per_method_min={"S0": a, "S1": b}: D tetap berbeda per metode (menit), atau
-    - uniform_min=(lo, hi): D ~ Uniform(lo, hi) menit, diundi per percobaan pindahan dengan rng [seed, 3030, hari, n]
-      (direset di awal setiap evaluasi, jadi hasil bisa diulang dan sama di proses mana pun).
-    sim.harvest._work_sharing (harvest.py:277-324) tidak punya parameter jeda, jadi fungsi itu diganti salinan dengan jeda,
-    dan sim.harvest.simulate dibungkus supaya jeda ikut di setiap simulasi ulang (aturan terima pindahan, keep_path, Gantt).
-    Aturan terima tetap: jam selesai pasangan harus turun > 60 s, dengan jeda sudah dihitung."""
+    """Varian: jeda koordinasi saat saling bantu."""
     import sim.harvest as H
     _DELAY["fixed_s"] = float(delay_min or 0.0) * 60.0
     _DELAY["uniform_s"] = None if uniform_min is None else (float(uniform_min[0]) * 60.0, float(uniform_min[1]) * 60.0)
@@ -170,7 +150,7 @@ def install_coord_delay(delay_min=0.0, uniform_min=None, seed=0, per_method_min=
     orig_sim = H.simulate
 
     def draw(ctx):
-        if _DELAY["per_method_s"] is not None:             # D tetap per metode: S0 = Ctx SEG_CHECK, S1 = SEG_CONFIRM
+        if _DELAY["per_method_s"] is not None:             # jeda per metode
             return _DELAY["per_method_s"]["S0" if ctx.dwell_kind == H.SEG_CHECK else "S1"]
         if _DELAY["uniform_s"] is None:
             return _DELAY["fixed_s"]
@@ -186,7 +166,7 @@ def install_coord_delay(delay_min=0.0, uniform_min=None, seed=0, per_method_min=
         if not pos:
             return r
         done0 = r["done"].copy()
-        starts = [float(done0[p - 1]) if p > 0 else 0.0 for p, _ in pos]   # waktu asli sebelum bergerak ke stops[p]
+        starts = [float(done0[p - 1]) if p > 0 else 0.0 for p, _ in pos]   # waktu sebelum bergerak
         shift = np.zeros(len(done0))
         for p, d in pos:
             shift[p:] += d
@@ -270,7 +250,7 @@ def install_coord_delay(delay_min=0.0, uniform_min=None, seed=0, per_method_min=
     orig_eval = H.evaluate
 
     def evaluate_fresh(*a, **kw):
-        _DELAY["reg"].clear()        # setiap evaluasi mulai tanpa jeda tercatat (hindari sisa dari n lain)
+        _DELAY["reg"].clear()        # reset jeda tiap evaluasi
         return orig_eval(*a, **kw)
 
     H.simulate = simulate_with_delay

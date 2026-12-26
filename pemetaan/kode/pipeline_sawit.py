@@ -1,21 +1,6 @@
 #!/usr/bin/env python3
-"""Pipeline sawit: YOLO -> Kalman tracking -> Tree ID association -> peta 2D pohon.
-
-Mode:
-  selftest                       uji tanpa Gazebo dan tanpa YOLO (data sintetis)
-  kalibrasi SESI --meta META     sapu assoc_h memakai kotak ground truth (tanpa YOLO)
-  replay SESI [BEST.pt]          putar ulang sesi rekaman, metrik terhadap ground truth
-  live BEST.pt                   langsung dari kamera Gazebo (gz transport)
-  diag [BEST.pt]                 cek Gazebo/topik/pose/YOLO sebelum live (simpan diag_frame.png)
-  sweep SESI [BEST.pt] --meta M  bandingkan aturan pohon siap (min_ripe x ripe_margin)
-  ketahanan                      uji sintetis: frame hilang + noise pose UAV
-  noise SESI [BEST.pt] --meta M  sapuan galat GPS/yaw: white dan offset (331 percobaan)
-  (area besar: export AREA_SECTORS=2 sebelum menjalankan)
-
-Alur per frame:
-  frame + pose kamera -> YOLO -> (sinar piksel -> pohon terdekat) -> Kalman track
-  -> voting kelas dan Tree ID per track -> status pohon -> peta 2D
-"""
+"""Pipeline: YOLO, Kalman tracking, Tree ID, peta 2D pohon.
+Mode: selftest | kalibrasi | replay | live | diag | sweep | ketahanan | noise"""
 import argparse, csv, json, math, os, sys, time
 import numpy as np
 import cv2
@@ -26,7 +11,7 @@ from overlay_pohon import cam_pose, project, find_csv, FX, FY, CX, CY, R_SENSOR
 VERSI = 9
 try:
     from scipy.optimize import linear_sum_assignment
-except Exception:                        # cadangan tanpa scipy (greedy, sedikit kurang akurat)
+except Exception:                        # cadangan tanpa scipy (greedy)
     linear_sum_assignment = None
     print("PERINGATAN: scipy tidak ada, tracking memakai pencocokan greedy. Pasang: pip install scipy")
 
@@ -38,7 +23,7 @@ BOUNDS = (-8.0, 50.0 * N_SECT + 8.0)             # batas peta
 STATUS_NAME = {0: "belum_terlihat", 1: "tidak_siap", 2: "siap"}
 
 
-# ------------------------------------------------------------------ pohon
+# pohon
 class TreeDB:
     def __init__(self, ids, xy, lat=None, lon=None, ripe_gt=None):
         self.ids = np.asarray(ids, int)
@@ -68,8 +53,7 @@ class TreeDB:
 
 
 def candidates(db, u, v, R, C, P):
-    """Semua pohon yang batangnya dilewati sinar piksel (u,v) dalam jarak assoc_h.
-    Return (indeks, h, jarak_sepanjang_sinar) untuk kandidat yang lolos."""
+    """Pohon yang dilewati sinar piksel."""
     d = R @ np.array([1.0, (CX - u) / FX, (CY - v) / FY])
     d = d / np.linalg.norm(d)
     n = math.hypot(d[0], d[1])
@@ -84,13 +68,7 @@ def candidates(db, u, v, R, C, P):
 
 
 def associate(db, u, v, R, C, P):
-    """Sinar dari kamera melalui piksel (u,v) -> pohon (sumbu batang vertikal) terdekat.
-
-    Syarat: titik terdekat sinar ke sumbu batang ada di depan kamera, jarak horizontal
-    < assoc_h, dan tingginya di rentang tajuk. Dari kandidat dipilih yang paling dekat
-    ke kamera (pilih=depan) atau yang batangnya paling dekat ke sinar (pilih=h).
-    Return (indeks_pohon, jarak_horizontal) atau None.
-    """
+    """Sinar piksel ke pohon terdekat."""
     d = R @ np.array([1.0, (CX - u) / FX, (CY - v) / FY])
     d = d / np.linalg.norm(d)
     n = math.hypot(d[0], d[1])
@@ -110,7 +88,7 @@ def associate(db, u, v, R, C, P):
     return i, float(h[i])
 
 
-# ------------------------------------------------------------------ tracking
+# tracking
 def center(b):
     return (b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0
 
@@ -126,7 +104,7 @@ def iou_matrix(a, b):
 
 
 class KF:
-    """Kalman Filter kecepatan konstan. State [cx, cy, w, h, vx, vy] (piksel, piksel/detik)."""
+    """Kalman kecepatan konstan."""
     Q = np.diag([2.0, 2.0, 1.0, 1.0, 3000.0, 3000.0])
     RM = np.diag([4.0, 4.0, 9.0, 9.0])
     H = np.hstack([np.eye(4), np.zeros((4, 2))])
@@ -176,14 +154,13 @@ class Track:
 
     @property
     def cls(self):
-        # siap hanya kalau mayoritas berbobot siap DAN deteksi siapnya cukup banyak
+        # siap jika mayoritas siap dan deteksi cukup
         return 1 if (self.cls_w[1] > self.cls_w[0] and self.ripe_n >= self.P.min_ripe_hits) else 0
 
     @property
     def tree(self):
         if self.P.assoc_mode == "multi":
-            # pohon yang paling sering jadi kandidat di semua frame track ini;
-            # kalau seri, yang rata-rata jaraknya ke sinar paling kecil
+            # pohon kandidat terbanyak, seri: jarak terkecil
             if not self.cand_n:
                 return None
             return max(self.cand_n, key=lambda t: (self.cand_n[t], -self.cand_h[t] / self.cand_n[t]))
@@ -194,7 +171,7 @@ class Track:
         return self.hits >= self.P.min_hits
 
     def tree_margin(self):
-        """Keyakinan Tree ID: (suara pohon teratas - kedua) / teratas. 1 = tidak ada saingan, 0 = seri."""
+        """Keyakinan Tree ID."""
         src = self.cand_n if self.P.assoc_mode == "multi" else self.tree_w
         if not src:
             return 0.0
@@ -260,7 +237,7 @@ class Tracker:
 
 
 class TreeMap:
-    """Status pohon dari track terkonfirmasi (hits >= min_hits)."""
+    """Status pohon dari track."""
     def __init__(self, db, min_ripe, ripe_margin=0.0):
         self.db, self.min_ripe, self.ripe_margin = db, min_ripe, ripe_margin
         n = len(db.ids)
@@ -270,7 +247,7 @@ class TreeMap:
         for tr in tracks:
             new = (tr.tree, tr.cls) if (tr.confirmed and tr.tree is not None) else None
             if new and new[1] == 1 and tr.tree_margin() < self.ripe_margin:
-                new = None                    # pohonnya ragu: track ini tidak boleh menandai pohon siap
+                new = None                    # Tree ID ragu, jangan tandai siap
             old = self.contrib.get(tr.id)
             if new == old:
                 continue
@@ -289,7 +266,7 @@ class TreeMap:
         return s
 
 
-# ------------------------------------------------------------------ detektor
+# detektor
 class YoloDetector:
     def __init__(self, weights, imgsz=640, conf=0.4):
         from ultralytics import YOLO
@@ -302,7 +279,7 @@ class YoloDetector:
 
 
 class GTDetector:
-    """Kotak ground truth (meta.csv) sebagai 'deteksi': menguji geometri tanpa kesalahan YOLO."""
+    """Kotak ground truth sebagai deteksi."""
     def __init__(self, gt):
         self.gt = gt
 
@@ -311,7 +288,7 @@ class GTDetector:
 
 
 class CacheDetector:
-    """Simpan hasil deteksi per nama frame: YOLO cukup sekali walau replay diulang (sweep)."""
+    """Cache deteksi per frame."""
     def __init__(self, det):
         self.det, self.c = det, {}
 
@@ -330,7 +307,7 @@ def qmul(a, b):
 
 
 def perturb_row(row, err):
-    """Geser pose UAV: err = [dx, dy, dz (m), dyaw (derajat)]. Meniru galat GPS/kompas."""
+    """Geser pose UAV."""
     r = dict(row)
     for k, e in zip(("iris_x", "iris_y", "iris_z"), err[:3]):
         r[k] = float(r[k]) + float(e)
@@ -343,11 +320,7 @@ def perturb_row(row, err):
 
 
 def make_noise(mode, pos_sd, yaw_sd, tau, wobble, rng):
-    """Pembuat galat pose UAV. Hasil: fungsi f(t) -> [dx, dy, dz, dyaw_derajat].
-    white  : tiap frame acak baru N(0, sd^2), tidak berkaitan antar frame (x, y, yaw; z tidak diganggu)
-    offset : satu geseran tetap per run b ~ N(0, sd^2) + goyangan kecil (wobble m / wobble derajat)
-    gm     : galat berkorelasi waktu (Gauss-Markov, konstanta waktu tau) pada x, y, z, yaw (cara v8)
-    """
+    """Pembuat error pose UAV."""
     sd = np.array([pos_sd, pos_sd, 0.0, yaw_sd])
     if mode == "white":
         return lambda t: sd * rng.normal(size=4)
@@ -398,7 +371,7 @@ class Pipeline:
         return dets, touched
 
 
-# ------------------------------------------------------------------ tampilan
+# tampilan
 def draw_map(db, tm, trail, cam_dir, size=480):
     b0, b1 = BOUNDS
     sc = size / (b1 - b0)
@@ -439,7 +412,7 @@ def draw_frame(bgr, touched, db, t, pipe):
 
 
 class VideoOut:
-    """Tulis MP4 dengan waktu mengikuti sim_time: frame diulang kalau ada frame yang dilewati."""
+    """Tulis MP4 sesuai sim_time."""
     def __init__(self, path, fps=10.0):
         self.path, self.fps, self.vw, self.t0, self.n = path, fps, None, None, 0
 
@@ -463,7 +436,7 @@ def compose(frame, mp):
     return np.hstack([frame, cv2.resize(mp, (h, h))])
 
 
-# ------------------------------------------------------------------ keluaran
+# keluaran
 def save_outputs(pipe, outdir, extra=None, quiet=False):
     os.makedirs(outdir, exist_ok=True)
     db, tm = pipe.db, pipe.tmap
@@ -498,7 +471,7 @@ def save_outputs(pipe, outdir, extra=None, quiet=False):
     return summ
 
 
-# ------------------------------------------------------------------ evaluasi
+# evaluasi
 def iou1(a, b):
     return float(iou_matrix(np.array([a], float), np.array([b], float))[0, 0])
 
@@ -561,7 +534,7 @@ def pct(a, b):
     return "%.1f%%" % (100.0 * a / b) if b else "-"
 
 
-# ------------------------------------------------------------------ replay
+# replay
 def run_replay(args, detector=None):
     sesi = os.path.expanduser(args.sesi)
     rows = list(csv.DictReader(open(os.path.join(sesi, "frames.csv"))))
@@ -640,7 +613,7 @@ def run_replay(args, detector=None):
 
 
 def rincian(pipe, pairs, pohon):
-    """Track mana yang membuat pohon salah tandai (FP) atau terlewat (FN)."""
+    """Track penyebab FP dan FN."""
     import collections
     db, P = pipe.db, pipe.P
     gt_of = collections.defaultdict(collections.Counter)      # track -> Counter((tree_id_gt, kelas_gt))
@@ -670,7 +643,7 @@ def rincian(pipe, pairs, pohon):
 
 
 def run_kalibrasi(args):
-    """Sapu assoc_h memakai kotak ground truth sebagai deteksi (tanpa YOLO)."""
+    """Sapu assoc_h."""
     import contextlib, io, tempfile
     print("mode %s (kotak GT sebagai deteksi)" % args.assoc_mode)
     print("%8s | %11s %8s | %11s %8s %8s | %7s %9s" % ("assoc_h", "frame benar", "salah", "track benar", "salah", "kosong", "recall", "precision"))
@@ -691,7 +664,7 @@ def run_kalibrasi(args):
     print("assoc_h terbaik (track benar dikurangi 2x salah): %.1f" % best[1])
 
 
-# ------------------------------------------------------------------ live
+# live
 WORLD = "iris_runway"
 IMG_TOPIC = "/world/%s/model/iris_with_gimbal/model/gimbal/link/pitch_link/sensor/camera/image" % WORLD
 POSE_TOPIC = "/world/%s/dynamic_pose/info" % WORLD
@@ -703,7 +676,7 @@ def stamp_s(msg):
 
 
 def decode_image(msg):
-    """Pesan gz Image -> BGR (sama persis dengan rekam_kamera_v2.py: data RGB dibalik ke BGR)."""
+    """gz Image ke BGR."""
     a = np.frombuffer(msg.data, np.uint8)
     ch = a.size // (msg.width * msg.height)
     step = getattr(msg, "step", 0) or msg.width * ch
@@ -723,7 +696,7 @@ def pose_row(snap):
 
 
 class LiveStats:
-    """FPS, latensi, frame terlewat, selisih waktu pose-gambar (untuk ringkasan.json)."""
+    """Statistik FPS dan latensi."""
     def __init__(self):
         self.datang, self.t0, self.proc_ms, self.umur_ms, self.lag = 0, None, [], [], []
         self.sim0 = self.sim1 = None
@@ -773,7 +746,7 @@ def run_live(args):
         bgr = decode_image(msg)
         with lock:
             st.datang += 1
-            if len(poses) == 2:          # sama dengan perekam: pose terbaru saat gambar datang
+            if len(poses) == 2:          # pose terbaru saat gambar datang
                 latest["item"] = (sim_t, bgr, dict(poses), pose_t[0], t_arrive)
 
     db = TreeDB.from_csv(args.trees)
@@ -784,7 +757,7 @@ def run_live(args):
     outdir = args.out or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "hasil", "live_" + time.strftime("%Y%m%d_%H%M%S"))
     os.makedirs(outdir, exist_ok=True)
     vw = VideoOut(os.path.join(outdir, "pipeline.mp4")) if args.video else None
-    logf = open(os.path.join(outdir, "log_live.jsonl"), "w")     # pose + deteksi per frame (tanpa gambar) untuk olah_live.py
+    logf = open(os.path.join(outdir, "log_live.jsonl"), "w")     # pose + deteksi per frame
     last_save, last_print, t_wait = time.time(), time.time(), time.time()
     print("hasil ditulis ke %s (target_pohon.csv diperbarui tiap %g s)" % (outdir, args.simpan_tiap))
     print("menunggu frame dan pose... (q di jendela atau Ctrl+C = berhenti dan simpan)")
@@ -839,7 +812,7 @@ def run_live(args):
 
 
 def run_diag(args):
-    """Cek semua prasyarat live dalam satu output + simpan diag_frame.png (proyeksi pohon + deteksi)."""
+    """Cek prasyarat live."""
     import importlib, threading
     hasil = []
 
@@ -963,7 +936,7 @@ def run_diag(args):
     return 0 if not gagal else 1
 
 
-# ------------------------------------------------------------------ selftest (data sintetis)
+# selftest (data sintetis)
 def rot_to_quat(M):
     w = math.sqrt(max(0.0, 1 + M[0, 0] + M[1, 1] + M[2, 2])) / 2
     x = math.copysign(math.sqrt(max(0.0, 1 + M[0, 0] - M[1, 1] - M[2, 2])) / 2, M[2, 1] - M[1, 2])
@@ -981,7 +954,7 @@ class SynthDetector:
 
 
 def make_synth_session(d, look, seed=0, speed=2.0, hz=10.0, stride=3, fruit_z=(3.0, 4.8), fruit_r=(0.30, 0.45), segitiga=False):
-    """Kebun sintetis 6x7 pohon, UAV terbang 2 lajur; detektor berisik (miss 12%, salah kelas 8%, FP acak)."""
+    """Kebun sintetis untuk selftest."""
     rng = np.random.default_rng(seed)
     os.makedirs(os.path.join(d, "frames"), exist_ok=True)
     nx, ny = 6, 7
@@ -1062,7 +1035,7 @@ def make_synth_session(d, look, seed=0, speed=2.0, hz=10.0, stride=3, fruit_z=(3
 
 
 def run_selftest(args):
-    """3 seed x 2 orientasi kamera x 2 pola kebun; dinilai dari hasil gabungan tingkat track dan pohon."""
+    """Selftest 3 seed."""
     import contextlib, io, tempfile
     print("versi %d | tracking: %s | association: %s" % (
         VERSI, "scipy (Hungarian)" if linear_sum_assignment else "greedy (scipy TIDAK ada)", args.assoc_mode))
@@ -1098,7 +1071,7 @@ def run_selftest(args):
 
 
 def run_sweep(args):
-    """Bandingkan aturan status pohon siap. Deteksi (YOLO atau kotak GT) dihitung sekali lalu dipakai ulang."""
+    """Bandingkan aturan pohon siap."""
     import contextlib, io, tempfile
     gt = load_meta(os.path.expanduser(args.meta))
     if args.pakai_gt:
@@ -1132,7 +1105,7 @@ def run_sweep(args):
 
 
 def run_ketahanan(args):
-    """Kebun sintetis (segitiga, buah tinggi): ukur turunnya kinerja saat frame hilang dan pose UAV berisik."""
+    """Uji ketahanan sintetis."""
     import contextlib, io, tempfile
     kondisi = [("normal", 0.0, 0.0, 0.0), ("frame hilang 30%", 0.3, 0.0, 0.0), ("frame hilang 50%", 0.5, 0.0, 0.0),
                ("posisi +-0.15 m", 0.0, 0.15, 0.0), ("posisi +-0.30 m", 0.0, 0.30, 0.0), ("posisi +-0.50 m", 0.0, 0.50, 0.0),
@@ -1162,7 +1135,7 @@ def run_ketahanan(args):
 
 
 def run_noise(args):
-    """Sapuan galat GPS/yaw: satu rekaman, YOLO sekali, lalu semua kombinasi galat (331 percobaan)."""
+    """Sapuan error GPS dan yaw."""
     import contextlib, io, shutil, tempfile
     gt = load_meta(os.path.expanduser(args.meta))
     if args.pakai_gt:
@@ -1258,7 +1231,7 @@ def ringkas_noise(fcsv, outdir):
     print("tabel : %s" % os.path.join(outdir, "noise_ringkas.csv"))
 
 
-# ------------------------------------------------------------------ CLI
+# CLI
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="mode", required=True)

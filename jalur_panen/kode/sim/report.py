@@ -1,8 +1,4 @@
-"""Menulis LAPORAN_SIMULASI.md dan RINGKASAN_HASIL.md dari hasil yang benar-benar dihitung.
-
-Aturan: semua angka dibaca dari config atau hasil simulasi; teks untuk pembaca tanpa singkatan
-(lihat FORBIDDEN dan find_abbreviations, diuji di tests/test_sim.py).
-"""
+"""Tulis LAPORAN_SIMULASI.md dan RINGKASAN_HASIL.md."""
 import math
 import re
 from pathlib import Path
@@ -11,18 +7,18 @@ import pandas as pd
 
 from . import economics as eco
 
-# singkatan yang tidak boleh muncul sebagai kata utuh di laporan dan ringkasan
+# singkatan terlarang
 FORBIDDEN = ["TBS", "HK", "BBM", "HP", "jt", "rb", "dtk", "mnt", "ha", "H-1", "CV", "dll", "dkk", "SD", "mis", "vs"]
 _RX = re.compile(r"(?<![\w\-/.])(" + "|".join(re.escape(w) for w in FORBIDDEN) + r")(?![\w\-])")
 
 
 def find_abbreviations(text):
-    """Daftar singkatan terlarang yang muncul sebagai kata utuh (bagian URL dan nama file diabaikan)."""
+    """Cari singkatan terlarang."""
     clean = re.sub(r"https?://\S+|\(grafik/[^)]*\)|`[^`]*`", " ", text)
     return sorted(set(m.group(1) for m in _RX.finditer(clean)))
 
 
-# label parameter untuk tabel dan grafik (tanpa singkatan)
+# label parameter
 PARAM_LABEL = {
     "utama": "kondisi utama",
     "detection.recall": "recall deteksi S1",
@@ -62,7 +58,7 @@ def value_label(v):
     return f(x, 0) if x >= 1000 else s.replace(".", ",")
 
 
-# ------------------------------------------------------------------ format angka Indonesia
+# format angka Indonesia
 def f(x, nd=1):
     """Format angka gaya Indonesia: 1.234,5"""
     if x is None or (isinstance(x, float) and (math.isnan(x) or math.isinf(x))):
@@ -83,7 +79,7 @@ def rp(x, unit="juta"):
 
 
 def rp_harga(x):
-    """Harga satuan: di bawah 1 juta ditulis dalam ribu (Rp 750 ribu), selain itu seperti rp()."""
+    """Harga satuan dalam ribu atau juta."""
     return f"Rp {f(x / 1e3, 0)} ribu" if 0.5 <= abs(x) < 1e6 else rp(x)
 
 
@@ -102,7 +98,7 @@ def yn(b):
 
 
 def impas_value(p, v):
-    """Format nilai titik impas menurut jenis parameter."""
+    """Format titik impas."""
     if v is None or (isinstance(v, float) and math.isnan(v)):
         return None
     if p in ("detection.recall", "detection.precision"):
@@ -131,7 +127,7 @@ def impas_cell(r):
     return v if v is not None else r["keterangan"]
 
 
-# ------------------------------------------------------------------ bahan bersama
+# bahan bersama
 def _load(cfg, S, out):
     T = Path(out) / "tabel"
     h = pd.read_csv(T / "hasil_harian.csv")
@@ -154,7 +150,7 @@ def _load(cfg, S, out):
 
 
 def _assumptions(cfg, S):
-    """Daftar (parameter, nilai, status) dari config."""
+    """Daftar parameter dari config."""
     e, hv, d1, dt = cfg["economics"], cfg["harvest"], cfg["s1_drone"], cfg["detection"]
     v = S["validasi"]
     U = "ditetapkan pengguna"
@@ -254,7 +250,7 @@ FIELD_DATA = [
 
 
 def drone_text(cfg, meta):
-    """Kalimat aturan drone pengganti, harga baterai, dan peringatan model siklus (dipakai di semua laporan)."""
+    """Kalimat aturan drone pengganti."""
     e, d1 = cfg["economics"], cfg["s1_drone"]
     bm = meta.get("battery_months", [])
     n, sp = meta.get("n_drone", d1.get("fixed_units")), meta.get("n_spare", d1.get("spare_units", 0))
@@ -270,7 +266,7 @@ def drone_text(cfg, meta):
 
 
 def cycle_text(cfg, meta):
-    """Peringatan model siklus baterai (pembanding)."""
+    """Peringatan model siklus baterai."""
     c = meta.get("siklus") or {}
     if not c:
         return ""
@@ -284,8 +280,7 @@ def cycle_text(cfg, meta):
 
 
 def cycle_cost(cfg, E, sorties):
-    """Perkiraan (catatan saja, tidak masuk biaya): baterai diganti setiap mencapai umur siklus selama horizon panjang,
-    dibanding aturan pembelian drone pengganti. Semua angka dari config, jumlah sortie, dan hasil biaya."""
+    """Perkiraan biaya baterai per siklus."""
     e, d1 = cfg["economics"], cfg["s1_drone"]
     meta = E["meta"]
     c = meta.get("siklus") or {}
@@ -307,7 +302,7 @@ def cycle_cost(cfg, E, sorties):
 
 
 def cycle_cost_text(cfg, E, sorties, money=None, rumus=True):
-    """Kalimat perkiraan biaya baterai menurut model siklus (bagian survei dan keterbatasan laporan akhir)."""
+    """Kalimat biaya baterai model siklus."""
     money = money or rp
     r = cycle_cost(cfg, E, sorties)
     if r is None:
@@ -330,7 +325,7 @@ def cycle_cost_text(cfg, E, sorties, money=None, rumus=True):
     return (s1 + s) if rumus else s
 
 
-# ------------------------------------------------------------------ laporan lengkap
+# laporan lengkap
 def write_report(cfg, S, out):
     out = Path(out)
     X = _load(cfg, S, out)
@@ -357,7 +352,7 @@ def write_report(cfg, S, out):
         a("> **Mode cepat:** sensitivitas, titik impas, dan diagram tornado tidak dihitung. "
           "Jalankan `python run_all.py` tanpa `--cepat` untuk hasil lengkap.\n")
 
-    # ------------------------------------------------------------ ringkasan
+    # ringkasan
     a("## Ringkasan angka kunci\n")
     a(f"- **Kebun:** {f(v['pohon'], 0)} pohon (selisih dengan `sector_index.csv`: {v['mismatch']}), dibagi menjadi "
       f"10 blok harian masing-masing {f(mean.luas_ha, 2)} hektar. Rata-rata {f(mean.pohon_matang, 0)} pohon matang per blok "
@@ -387,7 +382,7 @@ def write_report(cfg, S, out):
           f"{rp(E[sc]['net36'])} | {rp(E[sc]['net12'])} |")
     a("\nNilai negatif berarti lebih mahal dari S0.\n")
 
-    # ------------------------------------------------------------ tujuan
+    # tujuan
     a("## 1. Tujuan dan skenario\n")
     a("Mengukur apakah panen yang dipandu peta pohon matang (hasil survei satu hari sebelum panen) lebih efisien dan lebih "
       f"murah daripada panen keliling manual, pada kebun sekitar 1.000 hektar yang dipanen 1 blok per hari "
@@ -400,7 +395,7 @@ def write_report(cfg, S, out):
       f"{f(d1['speed_mps'], 1)} m/s | pohon target (rute TSP) | "
       f"{f(hv['confirm_s'], 0)} detik konfirmasi | {f(dt['recall'], 2)} dan {f(dt['precision'], 2)} |\n")
 
-    # ------------------------------------------------------------ asumsi
+    # asumsi
     a("## 2. Asumsi dan sumber\n")
     a("Tanda **[A]** berarti asumsi yang belum divalidasi data lapangan. \"Ditetapkan pengguna\" berarti angka yang "
       "diputuskan pemilik penelitian, bukan fakta literatur.\n")
@@ -410,7 +405,7 @@ def write_report(cfg, S, out):
         a(f"| {r[0]} | {r[1]} | {r[2]} |")
     a("")
 
-    # ------------------------------------------------------------ metode
+    # metode
     a("## 3. Metode\n")
     a("1. **Data.** `tree_ground_truth.csv` dibaca apa adanya lalu dicocokkan per sektor dengan `sector_index.csv` "
       f"({f(v['sektor_index'], 0)} sektor, selisih {v['mismatch']}). Pohon dengan minimal 1 tandan matang dihitung 1 tandan.")
@@ -455,7 +450,7 @@ def write_report(cfg, S, out):
       "biaya kumulatif S1 tidak lebih besar dari S0 (interpolasi antarbulan). Horizon utama 60 bulan; 12 bulan sebagai "
       "pembanding.\n")
 
-    # ------------------------------------------------------------ hasil
+    # hasil
     a("## 4. Hasil\n")
     a("### 4.1 Hasil per hari\n")
     a("| Hari | Pohon matang | Sortie S1 | Survei S1 (jam) | Pemanen S0 | Pemanen S1 | "
@@ -631,7 +626,7 @@ def write_report(cfg, S, out):
             a("Ilustrasi kondisi lebih realistis (recall lebih rendah, parameter lain tetap):\n")
             a("![Recall lebih rendah](grafik/biaya_5_tahun_recall_rendah.png)\n")
 
-    # ------------------------------------------------------------ diskusi
+    # diskusi
     a("## 5. Diskusi\n")
     red = (1 - s1n / s0n) * 100
     a(f"1. **Efisiensi tenaga.** Peta mengurangi kebutuhan pemanen sekitar {f(red, 0)}% karena pemanen tidak lagi berhenti "
@@ -693,7 +688,7 @@ def write_report(cfg, S, out):
     return text
 
 
-# ------------------------------------------------------------------ ringkasan 1 halaman
+# ringkasan 1 halaman
 def write_summary(cfg, S, out):
     out = Path(out)
     X = _load(cfg, S, out)

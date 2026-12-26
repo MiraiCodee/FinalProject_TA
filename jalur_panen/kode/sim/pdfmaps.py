@@ -1,4 +1,4 @@
-"""PDF per hari: ringkasan, jalur survei S1, rute pemanen S0 dan S1, zoom satu sektor."""
+"""PDF peta per hari."""
 import math
 from pathlib import Path
 

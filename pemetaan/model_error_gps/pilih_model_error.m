@@ -1,31 +1,7 @@
 %% pilih_model_error.m
-% Memilih model error posisi GPS dari log PX4 saat drone diam, dengan AIC dan BIC.
-% Hanya kandidat STASIONER (error terbatas, sesuai fisik GPS):
-%
-%   Model               Persamaan kontinu                                   Parameter (k)
-%   1. White noise      z = v,  v ~ N(0, s2)  (acuan)                       s2               (1)
-%   2. GM1              x' = -x/tau + w,  q = 2 sigma^2 / tau               tau, sigma       (2)
-%   3. GM2              x' = v,  v' = -b^2 x - 2 b v + w,  q = 4 b^3 sigma^2  b, sigma        (2)
-%                       (Gauss-Markov orde 2 teredam kritis)
-%   4. GM3              x''' = -b^3 x - 3 b^2 x' - 3 b x'' + w, H(s) = 1/(s+b)^3  b, sigma    (2)
-%                       (untuk melihat apakah menaikkan orde masih memperbaiki; bila tidak, pilih yang lebih sederhana)
-% Kandidat "GM + white noise" tidak dipakai: komponen putihnya hanya ~4,6 mm, sama dengan pembulatan
-% koordinat di log (1e-7 derajat = 1,1 cm), bukan error GPS, dan tidak terlihat di grafik error.
-%
-% Likelihood dihitung EKSAK dengan filter Kalman (model yang sama dengan yang dipakai di filter koreksi):
-%   diskretisasi eksak Van Loan (dt = 0,2 s, GPS 5 Hz), kovarians awal = kovarians tunak P_inf,
-%   parameter ditaksir dengan kemungkinan maksimum (fminsearch, 3 titik awal).
-%   AIC = 2k - 2 lnL,  BIC = k ln(n) - 2 lnL                 (Akaike 1974; Schwarz 1978)
-%   Delta_i = AIC_i - AIC_min,  bobot Akaike w_i = exp(-Delta_i/2) / sum(exp(-Delta/2))
-%   Patokan Burnham & Anderson (2004, hlm. 271): Delta <= 2 dukungan kuat, 4-7 jauh lebih lemah, > 10 praktis tidak didukung.
-%   Uji Ljung-Box (1978) pada inovasi ternormalisasi: bila model benar, inovasi = white noise (p > 0,05).
-%
-% Folder (letakkan di samping skrip ini; log tidak disertakan di repositori):
-%   ..\log_dipakai\  5 log .ulg (MODE 'ulg', butuh UAV Toolbox untuk ulogreader), atau
-%   csv\             *_gps.csv dan *_imu.csv (MODE 'csv', tanpa toolbox apa pun)
-% Tanpa toolbox berbayar lain: fminsearch, expm, gammainc semuanya fungsi dasar MATLAB.
-% Keluaran utama (folder hasil_model_error\): hasil_aic_bic.csv, grafik_autokorelasi_gm2.png
-% Cadangan (lampiran / bila ditanya): cadangan_per_segmen.csv, cadangan_parameter.csv, cadangan_uji_inovasi.csv
+% Pilih model error GPS (white noise, GM1, GM2, GM3) dari log PX4 drone diam dengan AIC dan BIC.
+% Log tidak disertakan. MODE 'csv' baca csv\*_gps.csv, MODE 'ulg' baca ..\log_dipakai\*.ulg (UAV Toolbox).
+% Keluaran: hasil_model_error\hasil_aic_bic.csv, grafik_autokorelasi_gm2.png
 
 clear; clc;
 DIR = fileparts(mfilename('fullpath'));
@@ -62,7 +38,7 @@ end
 nS = min(numel(X), MAKS_SUMBU); X = X(1:nS); LABEL = LABEL(1:nS);
 fprintf('%d sumbu-segmen diam\n\n', nS);
 
-%% 2. taksir parameter (kemungkinan maksimum), AIC, BIC
+%% 2. taksir parameter, AIC, BIC
 AIC = zeros(nS, M); BIC = zeros(nS, M); TH = cell(nS, M); NN = zeros(nS, 1);
 opt = optimset('TolX', 1e-4, 'TolFun', 1e-4, 'MaxIter', 3000, 'MaxFunEvals', 6000, 'Display', 'off');
 for i = 1:nS
@@ -86,7 +62,7 @@ for i = 1:nS
     fprintf('%2d %-32s n=%4d  dAIC = %s\n', i, LABEL{i}, n, sprintf('%8.1f', AIC(i,:) - min(AIC(i,:))));
 end
 
-%% 3. HASIL UTAMA: jumlah AIC dan BIC tiap model (makin kecil makin baik)
+%% 3. AIC dan BIC tiap model
 tA = sum(AIC, 1); tB = sum(BIC, 1); [~, jA] = min(AIC, [], 2);
 fprintf('\n=== Hasil pemilihan model (%d sumbu-segmen; skor terkecil = model terbaik) ===\n', nS);
 fprintf('%-20s %12s %12s %16s\n', 'Model', 'Jumlah AIC', 'Jumlah BIC', 'Terbaik (segmen)');
@@ -98,7 +74,7 @@ fr = fopen(fullfile(OUT, 'hasil_aic_bic.csv'), 'w'); fprintf(fr, 'model,jumlah_p
 for j = 1:M, fprintf(fr, '%s,%d,%.1f,%.1f,%d\n', NAMA{j}, K(j), tA(j), tB(j), sum(jA == j)); end
 fclose(fr);
 
-%% 4. CADANGAN (hanya CSV, untuk lampiran/pertanyaan sidang): per segmen, selisih, bobot, parameter, uji inovasi
+%% 4. cadangan: per segmen, parameter, uji inovasi
 dA = AIC - min(AIC, [], 2);  dB = BIC - min(BIC, [], 2); [~, jB] = min(BIC, [], 2);
 W = exp(-dA/2); W = W ./ sum(W, 2);
 fp = fopen(fullfile(OUT, 'cadangan_per_segmen.csv'), 'w');
@@ -125,7 +101,7 @@ for j = 1:M
 end
 fclose(fl);
 
-%% 5. grafik: autokorelasi data vs model GM2
+%% 5. autokorelasi data vs GM2
 L = 150; lag = (0:L-1) * DT; AC = nan(nS, L);
 for i = 1:nS
     x = X{i}; d = sum(x.^2);
@@ -142,7 +118,7 @@ title('Autokorelasi error GPS: data vs model GM2');
 print(f1, fullfile(OUT, 'grafik_autokorelasi_gm2.png'), '-dpng', '-r300'); close(f1);
 fprintf('\nHasil tersimpan di %s\n', OUT);
 
-%% ===== fungsi =====
+%% fungsi
 function r = r_dari(p, R0)
     if numel(p) > 2, r = exp(p(3)); else, r = R0; end
 end
@@ -152,7 +128,7 @@ function nll = nll_putih(x)
 end
 
 function [nll, e] = nll_gm1(x, tau, sig, r, dt)
-    % GM1 diskret eksak: x_k+1 = phi x_k + w,  var(w) = sigma^2 (1 - phi^2)
+    % GM1 diskret
     phi = exp(-dt/tau); q = sig^2 * (1 - phi^2); p = sig^2; a = 0; ll = 0; e = zeros(size(x));
     for k = 1:numel(x)
         S = p + r; y = x(k) - a; ll = ll + log(S) + y^2/S; e(k) = y / sqrt(S);
@@ -162,8 +138,7 @@ function [nll, e] = nll_gm1(x, tau, sig, r, dt)
 end
 
 function [F, Q, P0] = disk_gmn(n, b, sig, dt)
-    % GM orde n teredam kritis: H(s) = 1/(s+b)^n (n = 2 -> GM2, n = 3 -> GM3), keadaan [x x' x'' ...]
-    % q dipilih supaya varians tunak x = sigma^2 (GM2: q = 4 b^3 sigma^2). Diskretisasi eksak Van Loan (1978).
+    % GM orde n, H(s) = 1/(s+b)^n
     c = poly(-b * ones(1, n)); A = [zeros(n-1, 1) eye(n-1); -fliplr(c(2:end))];
     Gm = zeros(n); Gm(n, n) = 1;
     P1 = reshape(-(kron(eye(n), A) + kron(A, eye(n))) \ Gm(:), n, n);   % persamaan Lyapunov A P + P A' + G = 0
@@ -187,14 +162,14 @@ function e = inovasi(x, j, th, R0, dt)
 end
 
 function p = ljung_box(e, h)
-    % Q = n(n+2) sum rho_k^2/(n-k) ~ chi2(h);  p = 1 - chi2cdf(Q, h) = 1 - gammainc(Q/2, h/2)
+    % uji Ljung-Box
     e = e(:) - mean(e); n = numel(e); d = sum(e.^2); Qs = 0;
     for k = 1:h, Qs = Qs + (sum(e(1:end-k) .* e(1+k:end)) / d)^2 / (n - k); end
     Qs = n * (n + 2) * Qs; p = 1 - gammainc(Qs/2, h/2);
 end
 
 function q = kuantil(X, p)
-    % kuantil per kolom tanpa Statistics Toolbox (interpolasi linear, sama dengan numpy)
+    % kuantil per kolom
     if isvector(X), X = X(:); end
     X = sort(X, 1); n = size(X, 1); q = zeros(numel(p), size(X, 2));
     for i = 1:numel(p)
@@ -204,14 +179,14 @@ function q = kuantil(X, p)
 end
 
 function T = baca_csv(f)
-    % baca CSV berkepala menjadi struct kolom (jalan di MATLAB dan Octave)
+    % baca CSV jadi struct
     fid = fopen(f); kepala = strsplit(strtrim(fgetl(fid)), ','); fclose(fid);
     M = dlmread(f, ',', 1, 0);
     for i = 1:numel(kepala), T.(kepala{i}) = M(:, i); end
 end
 
 function [G, I] = baca_ulg(f)
-    % baca .ulg PX4 langsung (UAV Toolbox). Waktu = detik sejak awal log.
+    % baca .ulg PX4 (UAV Toolbox)
     u = ulogreader(f); t0 = seconds(u.StartTime);
     S = readTopicMsgs(u, 'TopicNames', {'sensor_combined'}, 'InstanceID', {0}); S = S.TopicMessages{1};
     I.t_s = seconds(S.timestamp) - t0; gy = double(S.gyro_rad); ac = double(S.accelerometer_m_s2);

@@ -1,15 +1,5 @@
-"""Pembungkus run_all.py untuk skenario akhir (modul sim/ tidak diubah).
-
-Contoh:
-  python3 skenario/run_final.py --T 10 --out T10 [--seed 144] [--cepat] [harvest.walk_mps=1.0 ...]
-
-- --out relatif ditaruh di skenario/<out>; diteruskan ke run_all sebagai --out absolut.
-- Argumen sisa berbentuk KUNCI=NILAI diteruskan sebagai --set; argumen sisa yang diawali "--"
-  (mis. --cepat, --tanpa-laporan-akhir) diteruskan apa adanya ke run_all.
-- T blok: n_cols x n_rows (7->7x1, 8->4x2, 9->3x3, 10->5x2), days_per_cycle=T, cycles_per_month=30/T.
-- blocks.target_ha = luas bbox kebun / T (luas tepat tiap blok, karena blok = grid linspace pada
-  estate_bounds: (xmax-xmin+jarak_pohon) x (ymax-ymin+jarak_baris) / 1e4 / T), agar assert run_all lolos.
-"""
+"""Pembungkus run_all.py.
+Pakai: python skenario/run_final.py --T 10 --out T10 [--seed 144]"""
 import argparse
 import json
 import multiprocessing as mp
@@ -19,11 +9,11 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import _patch  # noqa: E402  (juga menambahkan folder kode/ ke sys.path)
+import _patch  # noqa: E402
 
 
 def estate_area_ha(cfg_path=None):
-    """Luas bbox kebun (ha) persis seperti estate_bounds dipakai make_blocks."""
+    """Luas kebun (ha)."""
     from sim.config import load_config
     from sim.field import estate_bounds, load_trees
     cfg = load_config(cfg_path)
@@ -89,7 +79,7 @@ def main():
     if args.jeda_bantu_menit is not None or args.jeda_acak_menit is not None or pm is not None:
         _patch.install_coord_delay(args.jeda_bantu_menit or 0.0, args.jeda_acak_menit, args.seed, pm)
 
-    # titik kumpul & metadata (memakai cfg + loader yang sudah dipatch, tanpa simulasi)
+    # titik kumpul dan metadata
     from sim.field import make_blocks
     cfg = run_all.make_cfg(args.config, str(out), sets)
     blocks = make_blocks(run_all.load_trees(cfg), cfg)
@@ -111,7 +101,7 @@ def main():
         argv += ["--config", args.config]
     for k, v in sets.items():
         v = v.item() if hasattr(v, "item") else v          # numpy -> python
-        argv += ["--set", f"{k}={json.dumps(v)}"]           # JSON = YAML yang valid (null, false, 1.5, [1,5])
+        argv += ["--set", f"{k}={json.dumps(v)}"]           # JSON juga YAML valid
     argv += flags
     sys.argv = argv
     run_all.main()

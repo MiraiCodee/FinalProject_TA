@@ -1,5 +1,4 @@
-"""Ringkasan uji akhir dari ../hasil/semua.jsonl: rata-rata ± SD per metode dan jumlah seed menang.
-Pakai: python ringkas.py   -> ../hasil/RINGKASAN_UJI.txt"""
+"""Ringkas semua.jsonl: rata-rata ± SD dan seed menang."""
 import os, sys, json
 import numpy as np
 KODE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, KODE)

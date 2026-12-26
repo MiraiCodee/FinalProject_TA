@@ -1,5 +1,5 @@
-"""Uji akhir: 5 metode x test seeds (config.SEED_UJI) dengan range time dan R final.
-Pakai: python uji_final.py [--proses 10]   (butuh ../hasil/R_final.txt dari kalibrasi_R.py)  -> ../hasil/semua.jsonl"""
+"""Uji akhir 5 metode di test seeds.
+Pakai: python uji_final.py [--proses 10]"""
 import os, sys, json, argparse
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

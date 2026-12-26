@@ -1,13 +1,4 @@
-"""Jejak rute pemanen per hari: simpan ke CSV dan gambar PNG.
-
-Gambar per hari (folder grafik/rute/):
-  rute_hari_XX.png             peta rute semua pemanen, S0 dan S1 berdampingan
-  ancak_hari_XX.png            (A) rute lengkap satu pemanen S0 dan satu pemanen S1
-  pembagian_ancak_hari_XX.png  (B) pembagian ancak dan keseimbangan beban
-  gantt_hari_XX.png            (D) garis waktu kegiatan tiap pemanen
-
-Semua gambar dibuat dari tabel jejak (tabel/rute/), sehingga bisa dibuat ulang tanpa simulasi ulang.
-"""
+"""Simpan jejak rute ke CSV dan gambar per hari."""
 from pathlib import Path
 
 import matplotlib
@@ -25,9 +16,9 @@ from .harvest import (SEG_CHECK, SEG_CONFIRM, SEG_HARVEST, SEG_IDLE, SEG_MOUNT, 
 from .plots import COL, INK, MUTED
 
 GREY = "#cfcfcc"
-# warna bergantian untuk membedakan ancak yang bersebelahan (bukan identitas pemanen)
+# warna ancak bergantian
 ANCAK_COLORS = ["#2a78d6", "#eb6834", "#1baf7a", "#e87ba4", "#008300", "#4a3aa7"]
-# warna jenis kegiatan: slot kategori tetap berurutan, menganggur abu-abu netral
+# warna jenis kegiatan
 KIND_COLOR = {SEG_WALK: "#2a78d6", SEG_RIDE: "#eb6834", SEG_MOUNT: "#1baf7a",
               SEG_CHECK: "#eda100", SEG_CONFIRM: "#eda100", SEG_HARVEST: "#e87ba4",
               SEG_SETOR: "#008300", SEG_UNLOAD: "#4a3aa7", SEG_IDLE: "#dcdcd8"}
@@ -45,9 +36,9 @@ def num(x, nd=1):
     return s.replace(",", "_").replace(".", ",").replace("_", ".")
 
 
-# ------------------------------------------------------------------ simpan dan baca jejak
+# simpan dan baca jejak
 def traces_from_results(r0, r1, block):
-    """Ubah hasil evaluate(..., keep_timeline=True) menjadi tiga tabel: segmen, pemanen, berbagi beban."""
+    """Jejak evaluate() jadi tabel."""
     segs, people, shares = [], [], []
     tid = block.trees.tree_id.to_numpy()
     for meth, r in (("S0", r0), ("S1", r1)):
@@ -92,7 +83,7 @@ def load_traces(day, folder):
     return seg, people, shares
 
 
-# ------------------------------------------------------------------ bantuan gambar
+# bantuan gambar
 def _save(fig, path, dpi):
     fig.savefig(path, dpi=dpi, bbox_inches="tight")
     plt.close(fig)
@@ -118,7 +109,7 @@ def _owner(seg, meth):
 
 
 def _lines(seg, meth, colors=None, keys=None):
-    """Kumpulan garis (jalan kaki) dan (motor/setor) per pemanen."""
+    """Garis jalan kaki dan motor per pemanen."""
     s = seg[(seg.metode == meth) & seg.jenis.isin([SEG_WALK, SEG_RIDE, SEG_SETOR])]
     s = s[(s.x0 != s.x1) | (s.y0 != s.y1)]
     walk = s[s.jenis == SEG_WALK]
@@ -158,7 +149,7 @@ def _tree_handles(det):
     return h
 
 
-# ------------------------------------------------------------------ peta rute per hari
+# peta rute per hari
 def route_map(block, det, seg, people, day, path, dpi=150):
     fig, axs = plt.subplots(1, 2, figsize=(13, 16.5))
     for ax, meth in zip(axs, ("S0", "S1")):
@@ -190,10 +181,9 @@ def route_map(block, det, seg, people, day, path, dpi=150):
     _save(fig, path, dpi)
 
 
-# ------------------------------------------------------------------ (A) satu ancak
+# (A) satu ancak
 def pick_ancak(block, seg):
-    """Ancak S0 yang berisi sektor S_000_000 (bila ada di blok), lainnya ancak pertama;
-    lalu pemanen S1 yang pohon targetnya paling banyak berada di wilayah ancak S0 itu."""
+    """Pilih ancak S0 dan pemanen S1 untuk gambar."""
     own0 = _owner(seg, "S0")
     t = block.trees
     sec0 = np.flatnonzero(((t.sector_x == 0) & (t.sector_y == 0)).to_numpy())
@@ -217,7 +207,7 @@ def pick_ancak(block, seg):
 
 
 def _main_cluster(ys, gap=30.0):
-    """Rentang y kelompok pohon terbesar (pohon bantuan dari ancak lain dipisahkan oleh celah besar)."""
+    """Rentang y kelompok pohon terbesar."""
     ys = np.sort(np.asarray(ys, float))
     if len(ys) == 0:
         return None
@@ -311,7 +301,7 @@ def ancak_view(block, det, seg, people, day, path, dpi=150):
                 pohon_bantuan_S0=int(outside["S0"]), pohon_bantuan_S1=int(outside["S1"]))
 
 
-# ------------------------------------------------------------------ (B) pembagian ancak
+# (B) pembagian ancak
 def ancak_split(block, det, seg, people, day, path, dpi=150):
     P = block.trees[["x", "y"]].to_numpy()
     fig = plt.figure(figsize=(13, 20))
@@ -351,9 +341,9 @@ def ancak_split(block, det, seg, people, day, path, dpi=150):
     _save(fig, path, dpi)
 
 
-# ------------------------------------------------------------------ (D) Gantt
+# (D) Gantt
 def _merge_rows(s):
-    """Gabungkan segmen berurutan yang jenisnya sama (agar gambar ringan)."""
+    """Gabung segmen berurutan yang sejenis."""
     out = []
     for k, g in s.groupby("pemanen", sort=False):
         g = g.sort_values("t0_detik")
@@ -431,7 +421,7 @@ def gantt(seg, people, day, path, limit_h=7.0, dpi=150):
     return {m_: {k: float(v) for k, v in shares[m_].items()} for m_ in shares}
 
 
-# ------------------------------------------------------------------ semua gambar satu hari
+# semua gambar satu hari
 def draw_day(cfg, block, det, seg, people, out_dir, routes=True, details=True):
     pc = cfg.get("plots", {})
     dpi = pc.get("dpi", 150)

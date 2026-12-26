@@ -1,11 +1,4 @@
-"""Solver TSP sederhana (tanpa dependensi berat), cukup cepat untuk ribuan titik.
-
-Alur utama: Nearest Neighbor (NN) -> 2-opt. Pilihan lain (method="nn+2opt+oropt") menambah Or-opt. Titik indeks 0 = depot (titik masuk pemanen
-di jalan pinggir blok) dan selalu tetap di posisi pertama tur tertutup.
-
-Kualitas dicek terhadap batas bawah MST (panjang Minimum Spanning Tree selalu
-<= panjang tur TSP optimal). OR-Tools dipakai hanya jika terpasang (opsional).
-"""
+"""TSP: nearest neighbor + 2-opt."""
 import time
 
 import numpy as np
@@ -111,7 +104,7 @@ def improve(t, D, max_rounds=6, max_passes=60, use_or=True):
 
 def solve(P, metric="euclidean", method="nn+2opt", max_rounds=6, max_passes=60,
           restarts=0, rng=None, D=None):
-    """P[0] = depot. Mengembalikan (tur, panjang, waktu_hitung_detik)."""
+    """P[0] = depot. Hasil: tur, panjang, waktu."""
     t0 = time.perf_counter()
     if D is None:
         D = dist_matrix(P, metric)
@@ -144,7 +137,7 @@ def mst_lower_bound(P, metric="euclidean", D=None):
 
 
 def solve_ortools(P, metric="euclidean", time_limit_s=30):
-    """Opsional: Guided Local Search OR-Tools. Mengembalikan None jika tidak terpasang."""
+    """OR-Tools (opsional)."""
     try:
         from ortools.constraint_solver import pywrapcp, routing_enums_pb2
     except Exception:

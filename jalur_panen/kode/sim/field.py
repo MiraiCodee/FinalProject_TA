@@ -1,10 +1,4 @@
-"""Data pohon (ground truth asli), validasi, dan pembagian 10 blok harian @ ±100 ha.
-
-Format asli tree_ground_truth.csv:
-  tree_id,x,y,z,row,sector_x,sector_y,tree_class,ripe_fruits,total_fruits,cluster_yaw
-Baris pohon sejajar sumbu x (y konstan per baris), jarak baris 7,794 m, jarak pohon 9 m.
-1 "fruit" di data = 1 tandan.
-"""
+"""Data pohon dan pembagian blok harian."""
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -41,7 +35,7 @@ def load_trees(cfg):
 
 
 def validate_with_sectors(cfg, df):
-    """Cocokkan jumlah pohon/tandan per sektor dengan sector_index.csv."""
+    """Cek jumlah pohon per sektor."""
     p = Path(cfg["data"]["dir"]) / cfg["data"]["sector_csv"]
     sec = pd.read_csv(p)
     g = df.groupby(["sector_x", "sector_y"]).agg(
@@ -96,8 +90,7 @@ class Block:
 
 
 def make_blocks(df, cfg):
-    """Grid 5x2 dalam meter (potongan jatuh di antara baris/pohon).
-    Hari 1 = blok kiri-bawah (berisi S_000_000); urutan baris bawah kiri->kanan, lalu atas."""
+    """Bagi kebun jadi blok grid."""
     nc, nr = cfg["blocks"]["n_cols"], cfg["blocks"]["n_rows"]
     X0, X1, Y0, Y1 = estate_bounds(df, cfg)
     xs = np.linspace(X0, X1, nc + 1)
@@ -117,16 +110,14 @@ def make_blocks(df, cfg):
 
 
 def min_gap_to_cut(df, blocks):
-    """Jarak terdekat pohon ke garis potong (harus > 0: potongan di antara pohon)."""
+    """Jarak pohon terdekat ke garis potong."""
     gx = min(min(abs(df.x - b.x1).min(), abs(df.x - b.x0).min()) for b in blocks)
     gy = min(min(abs(df.y - b.y1).min(), abs(df.y - b.y0).min()) for b in blocks)
     return float(gx), float(gy)
 
 
 def serpentine_order(trees):
-    """Urutan zigzag S0: per pasangan baris (lorong), pohon diurutkan menurut x,
-    sehingga pemanen bergantian kiri-kanan; arah berbalik tiap lorong.
-    Mengembalikan indeks pohon (posisi baris di DataFrame blok)."""
+    """Urutan zigzag S0 per lorong."""
     rows = np.sort(trees.row.unique())
     lane_of_row = {r: k // 2 for k, r in enumerate(rows)}
     lane = trees.row.map(lane_of_row).to_numpy()
@@ -137,9 +128,7 @@ def serpentine_order(trees):
 
 
 def detection(trees, recall, precision, seed, day):
-    """Deteksi dengan common random numbers: u_fn & urutan FP tetap per blok,
-    sehingga recall berbeda memakai undian yang sama.
-    Mengembalikan (target_mask, tp_mask, fn_mask, fp_mask)."""
+    """Deteksi TP, FN, FP dengan undian tetap per blok."""
     rng = np.random.default_rng([seed, 7, day])
     n = len(trees)
     u = rng.random(n)

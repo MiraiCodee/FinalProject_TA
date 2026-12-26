@@ -1,6 +1,4 @@
-"""yolo val untuk best.pt (tanpa melatih, tanpa mengubah bobot).
-Letak bawaan (bisa diganti lewat variabel lingkungan YOLO_ROOT): YOLO_ROOT/best.pt, YOLO_ROOT/dataset_yolo/data.yaml,
-YOLO_ROOT/dataset_test_2p0 (data uji independen). Dataset dan best.pt tidak disertakan di repositori ini."""
+"""yolo val best.pt (folder YOLO_ROOT)."""
 import json
 import os
 import sys

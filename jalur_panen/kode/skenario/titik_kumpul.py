@@ -1,22 +1,4 @@
-"""Titik kumpul terdekat. Fungsi sim.harvest.simulate dibungkus saat runtime.
-
-Latar belakang:
-  - sim/harvest.py:207 (S0) dan :212 (S1) memanggil collection_point(...) SATU kali per pemanen; fungsi itu
-    diganti _patch.collection_point_8 (skenario/_patch.py) yang memilih 1 dari 8 titik blok
-    terdekat ke pohon pertama ancak (S0) atau ke rata-rata pohon target (S1).
-  - sim/harvest.py:249 mengisi cps = [titik_itu] * jumlah_stop, sehingga setiap bongkar di
-    sim/harvest.py:164-165 (keranjang penuh) dan :173-175 (setor terakhir) selalu ke titik yang sama,
-    walaupun posisi pemanen saat itu lebih dekat ke titik lain.
-
-Perbaikan: sim.harvest.simulate dibungkus. Sebelum simulasi asli berjalan, cps[i] diganti dengan titik
-terdekat (dari 8 titik blok, _patch.block_points) ke posisi pemanen saat bongkar di stop i. Posisi itu adalah
-titik lorong W[stops[i]]: di simulate() pemanen bergerak ke W[s] (move, :142), belok ke pohon matang lalu kembali
-ke lorong tanpa mengubah (px, py) (:146-161), lalu bongkar dari (px, py) = W[s] (:164-165). Setor terakhir
-memakai cps[-1] (:173), yaitu titik terdekat dari W[stop terakhir] = posisi terakhir pemanen.
-Jarak, keputusan naik motor (ride_threshold_m = 73 m), naik/turun dan kecepatan motor tetap dihitung oleh
-simulate() asli ke titik baru itu. Berlaku untuk S0 dan S1, dan ikut di _work_sharing (memanggil nama modul).
-Titik awal hari (start_cp) dan depot TSP S1 tidak diubah (tetap dari _patch.collection_point_8).
-"""
+"""Bongkar ke titik kumpul terdekat."""
 import sys
 from pathlib import Path
 
@@ -43,7 +25,7 @@ def titik_blok(block):
 
 
 def titik_terdekat(block, xy):
-    """Indeks dan koordinat titik terdekat (dari 8) untuk tiap baris xy (n x 2)."""
+    """Titik kumpul terdekat tiap xy."""
     C = titik_blok(block)
     xy = np.asarray(xy, float).reshape(-1, 2)
     k = np.argmin(np.hypot(xy[:, 0, None] - C[None, :, 0], xy[:, 1, None] - C[None, :, 1]), axis=1)
@@ -61,7 +43,7 @@ simulate_titik_terdekat.__wrapped__ = _orig_simulate
 
 
 def install():
-    sim.harvest.simulate = simulate_titik_terdekat   # evaluate() dan _work_sharing() memanggil nama modul ini
+    sim.harvest.simulate = simulate_titik_terdekat   # dipanggil evaluate() dan _work_sharing()
 
 
 install()

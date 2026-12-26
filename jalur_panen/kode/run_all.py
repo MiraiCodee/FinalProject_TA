@@ -1,18 +1,5 @@
-"""Satu perintah untuk menjalankan semuanya:  python run_all.py
-
-Opsi:
-  --cepat            tanpa sensitivitas (uji cepat)
-  --pdf              buat juga PDF peta per hari (bawaan: tidak dibuat)
-  --config PATH      memakai file konfigurasi lain
-  --out DIR          folder keluaran lain (agar tidak menimpa hasil utama)
-  --set KUNCI=NILAI  mengganti satu parameter, contoh --set data.ripe_target_frac=0.10 (boleh berulang)
-  --dari-tabel       lewati simulasi, pakai tabel simulasi sebelumnya (untuk mengganti parameter biaya saja)
-  --kepadatan PATH   kepadatan_gabungan.csv (hasil gabung_kepadatan.py) untuk bagian 4.9 laporan akhir
-  --tanpa-laporan-akhir  tidak membuat LAPORAN_AKHIR.md dan LAPORAN_AKHIR.docx
-
-Tahap: data -> blok -> survei -> panen (S0 dan S1) -> sensitivitas -> biaya -> grafik -> peta rute per hari
-       -> laporan -> laporan akhir.
-"""
+"""Jalankan seluruh simulasi panen.
+Pakai: python run_all.py [--cepat] [--out DIR] [--set KUNCI=NILAI]"""
 import argparse
 import json
 import time
@@ -69,7 +56,7 @@ def _work(args):
 
 
 def redraw_from_traces(cfg, blocks, out):
-    """Mode --dari-tabel: buat ulang peta rute dan visual dari tabel jejak (tanpa simulasi ulang)."""
+    """Buat ulang peta rute dari tabel jejak."""
     from sim import routemaps as rm
     from sim.blocksim import _day_in
     from sim.field import detection
@@ -94,9 +81,9 @@ def redraw_from_traces(cfg, blocks, out):
     return info, t_fig
 
 
-# ------------------------------------------------------------------ dataset untuk ekonomi
+# dataset untuk ekonomi
 def build_d(rows, surv, s0=None, s1=None, sv=None):
-    """Susun array per hari. s0/s1/sv = (param, nilai_str) varian, None = utama."""
+    """Susun array per hari."""
     def pick(meth, var):
         r = rows[rows.metode == meth]
         r = r[r.varian == "utama"] if var is None else r[(r.param == var[0]) & (r.nilai == var[1])]
@@ -194,7 +181,7 @@ def main():
         one.to_csv(T / "uji_1_drone_harian.csv", index=False)
         meta.to_csv(T / "meta_harian.csv", index=False)
 
-    # ---------------------------------------------------------- tabel harian utama
+    # tabel harian utama
     print("[3] Tabel harian dan total")
     e = cfg["economics"]
     day_h = e["harvester_wage_month"] / e["hk_per_month"]
@@ -232,7 +219,7 @@ def main():
         summ.loc[summ.hari == "TOTAL", c] = np.nan
     summ.to_csv(T / "hasil_harian.csv", index=False)
 
-    # ---------------------------------------------------------- uji 1 drone
+    # uji 1 drone
     lim = cfg["s1_drone"]["survey_hours_limit"]
     g = one.groupby("uji", sort=False)
     one_sum = pd.DataFrame(dict(
@@ -253,7 +240,7 @@ def main():
         print(f"    PERINGATAN: survei satu blok paling lama {sv.s1_survei_jam.max():.2f} jam, melebihi batas {lim:.0f} jam "
               f"dengan {int(sv.s1_drone.max())} drone aktif (jumlah drone tidak ditambah otomatis)")
 
-    # ---------------------------------------------------------- ekonomi utama
+    # ekonomi utama
     print("[4] Biaya dan waktu balik modal")
     econ_all = {}
     rows_e = []
@@ -289,7 +276,7 @@ def main():
         py[f"hemat_{s}_kumulatif_rp"] = py[f"hemat_{s}_vs_S0_rp"].cumsum()
     py.to_csv(T / "biaya_per_tahun.csv")
 
-    # ---------------------------------------------------------- sensitivitas
+    # sensitivitas
     sens_rows, panels, torn1, impas, rows_rl = [], [], [], [], []
     decomp = None
     sweep = None
@@ -314,7 +301,7 @@ def main():
             return ec
 
         base_ec = add("utama", "-", cfg, d)
-        sim_params = {  # param -> (nilai list, nilai utama, berlaku untuk)
+        sim_params = {  # param: (nilai, utama, berlaku)
             "detection.recall": (sv_cfg["recall"], dt["recall"], "S1"),
             "detection.precision": (sv_cfg["precision"], dt["precision"], "S1"),
             "harvest.check_s": (sv_cfg["check_s"], h["check_s"], "S0"),
@@ -348,7 +335,7 @@ def main():
         for p in eco_params:
             for v in sv_cfg[p.split(".")[1]]:
                 add(p, v, with_override(cfg, **{p: v}), d)
-        # nilai tandan terlewat: pada recall utama 1,0 tidak berpengaruh -> dihitung pada recall lebih rendah
+        # tandan terlewat, dihitung pada recall lebih rendah
         d_fn = ds.get(("detection.recall", r_fn), d)
         for v in sv_cfg["fn_loss_frac"]:
             add("economics.fn_loss_frac", v, with_override(cfg, **{"economics.fn_loss_frac": v}), d_fn)
@@ -358,7 +345,7 @@ def main():
         def nice(p):
             return param_label(p, r_fn)
 
-        # titik impas (12 dan 60 bulan)
+        # titik impas
         for p in ["detection.recall", "detection.precision", "economics.manual_miss_frac", "economics.fn_loss_frac",
                   "harvest.check_s", "economics.harvester_wage_month", "economics.hk_per_month",
                   "economics.tbs_price_per_kg", "economics.no_survey_day_frac"]:
@@ -375,7 +362,7 @@ def main():
                                       nilai_impas=be, keterangan=ket))
         pd.DataFrame(impas).to_csv(T / "titik_impas.csv", index=False)
 
-        # recall impas S1 terhadap nilai tandan terlewat yang hilang (horizon 60 dan 12 bulan)
+        # recall impas S1
         rows_rl = []
         rec_vals = sorted(set(sv_cfg["recall"]) | {dt["recall"]})
         for v in sv_cfg.get("recall_impas_fn_loss", []):
@@ -394,7 +381,7 @@ def main():
         if len(rl):
             plots.recall_impas_vs_loss(rl, out / "grafik" / "recall_impas_vs_kerugian.png")
 
-        # sensitivitas tandan terlewat oleh pemanen manual (hemat bersih S1, 60 dan 12 bulan)
+        # sensitivitas tandan terlewat pemanen manual
         mm = sdf[sdf.parameter == "economics.manual_miss_frac"].copy()
         if len(mm):
             mm["x"] = mm.nilai.astype(float)
@@ -402,7 +389,7 @@ def main():
             plots.manual_miss(mm.x.to_numpy(), mm.hemat_bersih60_S1.to_numpy(), mm.hemat_bersih12_S1.to_numpy(),
                               out / "grafik" / "sensitivitas_tandan_terlewat_manual.png")
 
-        # tornado: nilai terendah dan tertinggi tiap parameter (60 bulan = horizon utama)
+        # tornado
         tparams = ["detection.recall", "detection.precision", "harvest.check_s", "harvest.walk_mps",
                    "harvest.harvest_min_per_tree", "s1_drone.battery_capacity_min",
                    "economics.no_survey_day_frac", "economics.tbs_price_per_kg",
@@ -419,12 +406,12 @@ def main():
             for s, lst in (("S1", torn1),):
                 a_, b_ = lo[f"hemat_bersih60_{s}"] / 1e6, hi[f"hemat_bersih60_{s}"] / 1e6
                 if abs(b_ - a_) < 0.05:
-                    continue           # parameter tidak berpengaruh pada kondisi utama
+                    continue           # parameter tanpa pengaruh
                 lst.append((lab, a_, b_, base_ec[s]["net_long"] / 1e6))
         plots.tornado(torn1, out / "grafik" / "tornado_S1.png",
                       "Tornado S1 drone: penghematan bersih 60 bulan dibanding S0", horizon=60)
 
-        # grafik utama: variasi waktu memeriksa pohon + titik impas
+        # grafik waktu cek dan titik impas
         sub = sdf[sdf.parameter == "harvest.check_s"].copy()
         sub["nilai"] = sub["nilai"].astype(float)
         sub = sub.sort_values("nilai")
@@ -436,7 +423,7 @@ def main():
         sweep = dict(nilai=sub.nilai.tolist(), N0=sub.N0.tolist(), N1=float(np.mean(d["N1"])),
                      impas_S1_detik=be1, impas_S1_detik_12_bulan=be12)
 
-        # panel sensitivitas (pemanen)
+        # panel sensitivitas
         lab_cat = {"True": "ya", "False": "tidak", "edge": "tepi", "center": "pusat",
                    "straight": "lurus", "zigzag": "zigzag"}
 
@@ -461,7 +448,7 @@ def main():
                   pan("harvest.s0_walk_mode", "pola jalan S0 (lurus atau zigzag)", ("S0",))]
         plots.sensitivity_panels(panels, out / "grafik" / "sensitivitas.png")
 
-        # dekomposisi penghematan (a) pemeriksaan dilewati, (b) ancak seimbang
+        # dekomposisi penghematan
         dF = ds[("harvest.work_sharing", False)]
         dT = ds[("harvest.work_sharing", True)]
         dN_T = float(np.mean(dT["N0"]) - np.mean(dT["N1"]))
@@ -475,13 +462,13 @@ def main():
                       hemat_jamorang_total_tanpa_ws=dP_F, hemat_jamorang_a=dP_T, hemat_jamorang_b=dP_F - dP_T)
         pd.DataFrame([decomp]).T.rename(columns={0: "nilai"}).to_csv(T / "dekomposisi_penghematan.csv")
 
-        # ilustrasi kondisi lebih realistis: recall lebih rendah, 5 tahun
+        # recall lebih rendah, 5 tahun
         if ("detection.recall", r_fn) in ds and r_fn != dt["recall"]:
             ec_r = eco.costs(cfg, ds[("detection.recall", r_fn)])
             plots.cumulative(ec_r, out / "grafik" / "biaya_5_tahun_recall_rendah.png",
                              f"Ilustrasi recall {r_fn:.2f}: biaya kumulatif 5 tahun".replace(".", ","), key="cum_long")
 
-    # ---------------------------------------------------------- grafik utama lain
+    # grafik utama lain
     print("[6] Grafik")
     plots.daily_comparison(daily, out / "grafik" / "perbandingan_harian.png", dt["recall"], dt["precision"])
     comp = {"S0": {k: u0[f"jam_{k}"].sum() for k in ["jalan", "motor", "naik_turun", "cek", "panen", "bongkar"]}}
@@ -495,7 +482,7 @@ def main():
                      "Biaya kumulatif 5 tahun (termasuk pembelian ulang alat)", key="cum_long")
     plots.per_year(main_ec, out / "grafik" / "biaya_per_tahun.png")
 
-    # ---------------------------------------------------------- peta rute dan visual per hari
+    # peta rute dan visual per hari
     print("[7] Peta rute dan visual per hari")
     if args.dari_tabel:
         fig_info, t_fig = redraw_from_traces(cfg, blocks, out)
@@ -507,7 +494,7 @@ def main():
     with open(T / "info_gambar_per_hari.json", "w") as fh:
         json.dump(fig_info, fh, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
 
-    # ---------------------------------------------------------- PDF (opsional)
+    # PDF (opsional)
     if make_pdf:
         print("[7b] PDF gabungan")
         from pypdf import PdfWriter
@@ -517,7 +504,7 @@ def main():
         with open(out / "pdf" / "semua_hari.pdf", "wb") as fh:
             w.write(fh)
 
-    # ---------------------------------------------------------- ringkasan
+    # ringkasan
     runtime = time.perf_counter() - T0
     summary = dict(validasi=val, jarak_potong_min_m=[gx, gy], runtime_detik=runtime, cepat=not sens,
                    hari=daily.to_dict(orient="list"),

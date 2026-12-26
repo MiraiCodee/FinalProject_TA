@@ -1,14 +1,4 @@
-"""Model panen individu: tiap pemanen punya ancak + motor berkeranjang, setor ke titik kumpul.
-
-S0  : rute melewati SEMUA pohon di ancak (lurus di garis tengah lorong atau zigzag), ancak dibagi rata
-      menurut jumlah pohon ("mandor buta").
-S1: rute TSP hanya ke pohon target hasil peta (konfirmasi singkat), ancak dibagi rata
-      menurut beban kerja dari peta (jumlah pohon target).
-
-Aturan gerak: jarak > ride_threshold -> naik motor (naik + turun), selain itu jalan kaki
-(motor didorong/ikut). Keranjang penuh -> ke titik kumpul, bongkar, lalu lanjut ke pohon berikut.
-Waktu kerja manusia (jalan, cek, panen, bongkar, naik/turun) dibagi faktor kecepatan pemanen.
-"""
+"""Model panen per pemanen: ancak, motor, setor ke titik kumpul."""
 import math
 
 import numpy as np
@@ -28,14 +18,12 @@ def speed_factors(cfg, n):
 
 
 class Ctx:
-    """Data blok yang dipakai simulasi rute (array numpy, cepat diakses)."""
+    """Data blok dalam array numpy."""
 
     def __init__(self, block, cfg, check_s, target_mask=None, tp_mask=None, walk_mode="direct", dwell_kind=None):
         h = cfg["harvest"]
         self.P = block.trees[["x", "y"]].to_numpy()
-        # posisi berdiri saat cek: "direct" = di pohon (zigzag / TSP);
-        # "straight" = proyeksi pohon pada garis tengah lorong (jalan lurus seperti UAV),
-        #   pohon matang -> belok ke pohon dan kembali (detour) saat panen
+        # direct = di pohon, straight = garis tengah lorong
         self.W = self.P
         self.detour = np.zeros(len(self.P))
         if walk_mode == "straight":
@@ -51,7 +39,7 @@ class Ctx:
 
 
 def lane_center_y(block):
-    """y garis tengah lorong (pasangan baris 2k, 2k+1) untuk tiap pohon."""
+    """y garis tengah lorong tiap pohon."""
     t = block.trees
     rows = np.sort(t.row.unique())
     ry = t.groupby("row").y.first()
@@ -65,7 +53,7 @@ def lane_center_y(block):
     return t.row.map(yc).to_numpy()
 
 
-# jenis segmen jejak waktu (dipakai peta rute, Gantt, dan CSV jejak)
+# jenis segmen jejak
 SEG_WALK = "jalan kaki"
 SEG_RIDE = "naik motor"
 SEG_MOUNT = "naik dan turun motor"
@@ -80,9 +68,7 @@ SEG_KINDS = [SEG_WALK, SEG_RIDE, SEG_MOUNT, SEG_CHECK, SEG_CONFIRM, SEG_HARVEST,
 
 
 def simulate(ctx, stops, cps, start_cp, f, keep_path=False, keep_timeline=False):
-    """Simulasi satu pemanen. stops: indeks pohon berurutan; cps: titik kumpul per stop.
-    Mengembalikan dict waktu komponen, waktu selesai tiap stop, total, jarak motor, dll.
-    keep_timeline: rekam segmen (t0, t1, jenis, x0, y0, x1, y1, pohon) untuk peta dan Gantt."""
+    """Simulasi satu pemanen."""
     h = ctx.cfg
     P, ripe, W, DET = ctx.P, ctx.ripe, ctx.W, ctx.detour
     walk = h["walk_mps"] * f
@@ -183,7 +169,7 @@ def simulate(ctx, stops, cps, start_cp, f, keep_path=False, keep_timeline=False)
                 segs=segs)
 
 
-# ------------------------------------------------------------------ ancak & titik kumpul
+# ancak & titik kumpul
 def collection_point(block, pts, mode, first_pt=None):
     if mode == "center":
         return (0.5 * (block.x0 + block.x1), 0.5 * (block.y0 + block.y1))
@@ -198,7 +184,7 @@ def split_chunks(order, n):
 
 
 def plan_routes(ctx, method, n, serp, cp_mode, tsp_cache=None):
-    """Buat rute awal tiap pemanen. Mengembalikan list (stops, cp) dan statistik TSP."""
+    """Rute awal tiap pemanen."""
     P = ctx.P
     routes = []
     tstat = dict(nn_m=0.0, opt_m=0.0, mst_m=0.0, solve_s=0.0)
@@ -237,7 +223,7 @@ def tsp_route(P, ch, cp):
     return ch[tour[1:] - 1], dict(nn_m=nn_len, opt_m=L, mst_m=mst, solve_s=sec)
 
 
-# ------------------------------------------------------------------ evaluasi satu n
+# evaluasi satu n
 def evaluate(ctx, method, n, serp, cfg, cp_mode=None, work_sharing=None, tsp_cache=None,
              keep_path=False, keep_timeline=False):
     h = cfg["harvest"]
@@ -275,8 +261,7 @@ def evaluate(ctx, method, n, serp, cfg, cp_mode=None, work_sharing=None, tsp_cac
 
 
 def _work_sharing(ctx, stops, cps, home, fac, sims, min_gain_s=60.0, log=None):
-    """Pemanen yang selesai lebih awal mengambil separuh sisa pohon di ujung rute pemanen
-    dengan sisa waktu terpanjang. Diterima hanya jika makespan pasangan turun > min_gain_s."""
+    """Saling bantu antar pemanen."""
     n = len(stops)
     closed = np.zeros(n, bool)
     shares = 0
@@ -324,9 +309,9 @@ def _work_sharing(ctx, stops, cps, home, fac, sims, min_gain_s=60.0, log=None):
     return shares
 
 
-# ------------------------------------------------------------------ jumlah pemanen minimum
+# jumlah pemanen minimum
 def min_harvesters(ctx, method, serp, cfg, **kw):
-    """Binary search jumlah pemanen minimum agar makespan <= jam kerja."""
+    """Cari jumlah pemanen minimum."""
     limit = cfg["harvest"]["work_hours"] * 3600
     h = cfg["harvest"]
     n_ripe = int(ctx.ripe.sum()) if method == "S0" else int((ctx.ripe & ctx.target_mask).sum())

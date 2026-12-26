@@ -1,9 +1,5 @@
-"""Rute UAV untuk area N x N sektor (default 2 x 2 = 100 x 100 m).
-
-Memakai konstanta dasar dari route_sector0.py (SPAWN, ALT, ROW, OUT, DATA, ...).
-Dipakai skrip misi lewat variabel lingkungan:  ROUTE_MODULE=route_area AREA_SECTORS=2
-Pakai: python route_area.py info | validate | plot
-"""
+"""Rute UAV area N x N sektor.
+Pakai: python route_area.py info | validate | plot"""
 import csv
 import math
 import os
@@ -12,12 +8,12 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from route_sector0 import *  # noqa: F401,F403  (SPAWN, ALT, ROW, OUT, DATA, unit, perpendicular, ...)
+from route_sector0 import *  # noqa: F401,F403
 import route_sector0 as _base
 
 N_SECT = int(os.environ.get("AREA_SECTORS", "2"))
 SIZE = N_SECT * _base.SECTOR_SIZE                      # sisi area (m)
-SECTOR_SIZE = SIZE                                     # dibaca skrip lain sebagai "sisi area"
+SECTOR_SIZE = SIZE                                     # sisi area
 N_ROWS = int(math.floor(SIZE / _base.ROW)) + 1         # baris pohon 0 .. N_ROWS-1
 N_LANES = (N_ROWS + 1) // 2                            # tiap lorong menutup 2 baris
 X_OUT_EAST, X_OUT_WEST = SIZE + 5.0, -5.0              # putar balik di luar tanah
@@ -27,7 +23,7 @@ TOL_AREA_DEG = 3.0                                     # toleransi tegak lurus t
 
 
 def build_route():
-    """Mengembalikan (pts, seg). seg[i] = 'lane' atau 'transit' untuk segmen pts[i] -> pts[i+1]."""
+    """Titik rute dan jenis segmen."""
     row = _base.ROW
     pts, seg = [(_base.SPAWN[0], row * 0.5)], []
     east = True
@@ -84,7 +80,7 @@ def _angle(d, a):
 
 
 def validate_geometry(verbose=True):
-    """Sumbu lebar tandan (dari posisi buah) harus tegak lurus arah semua lorong."""
+    """Cek tandan tegak lurus lorong."""
     pts, seg = build_route()
     lanes = [route_dir(pts, i) for i, s in enumerate(seg) if s == "lane"]
     trees, fruits = load_area()

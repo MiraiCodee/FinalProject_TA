@@ -1,7 +1,5 @@
-"""Ringkasan hasil jalankan.py: jumlah pemanen, km motor, biaya per bulan, dan hemat bersih tahun 1 (S0 - S1).
-Biaya tahun 1: S0 = 12 x (upah pemanen + bensin motor);
-               S1 = 12 x (upah pemanen + bensin + upah pilot + Google Colab Pro + drone pengganti per bulan) + drone aktif + drone cadangan.
-Pakai: python ringkas.py [FOLDER_HASIL]   (bawaan ../hasil, berisi T{T}_seed{s}/)  -> ringkasan_per_run.csv, ringkasan_per_T.csv"""
+"""Ringkas hasil jalankan.py: pemanen, km motor, biaya, hemat tahun 1.
+Pakai: python ringkas.py [FOLDER_HASIL]"""
 import sys
 from pathlib import Path
 import pandas as pd

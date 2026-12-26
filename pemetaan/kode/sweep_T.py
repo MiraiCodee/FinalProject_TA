@@ -1,7 +1,5 @@
-"""Sweep range time T di calibration seeds; R dikalibrasi ulang untuk tiap T; 5 metode.
-Aturan pilih T: rata-rata (per seed) residual Grid + Kalman real-time dan offline terkecil;
-jika beberapa T berada dalam 1 SE dari yang terkecil, dipilih T terpendek.
-Pakai: python sweep_T.py   -> ../hasil/sweep_T/ (R_T*.txt, sweep_T*.jsonl, RINGKASAN_SWEEP_T.txt)"""
+"""Sweep range time T di calibration seeds.
+Pakai: python sweep_T.py"""
 import os, sys, json
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

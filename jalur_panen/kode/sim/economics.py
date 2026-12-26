@@ -1,25 +1,4 @@
-"""Model biaya S0 dan S1: biaya operasional bulanan, modal awal, kurva kumulatif, waktu balik modal.
-
-Input `d` = dict array per hari (10 blok):
-  N0, ph0, ride0, harv0      : S0 (pemanen minimum, jam-orang, km motor pemanen, tandan dipanen)
-  N1, ph1, ride1, harv1, fn1 : S1
-  s1_units, s1_sorties       : survei drone
-  inv_h                      : jam 1 lintasan motor inventaris posisi pohon per blok
-Lensa A = upah menurut jumlah orang per hari (N x upah harian).
-Lensa B = upah sebanding jam-orang (jam-orang / jam kerja x upah harian).
-Upah harian = upah bulanan / hari kerja per bulan (hk_per_month).
-Hari tanpa survei (fraksi f): S1 memakai prosedur S0.
-  flexible   : hari itu memakai tenaga S0 (tambahan tenaga harian), hari lain tenaga S1.
-  fixed_heads: jumlah pemanen tetap setara kebutuhan S0 -> upah pemanen = S0.
-Drone S1 (DJI Lito 1, tanpa RTK, diterbangkan pilot):
-  modal awal = drone aktif + drone cadangan (cadangan dibeli sekali di awal, tanpa pilot).
-  Penggantian baterai (battery_replace_per_year kali per tahun, utama 1 = tiap 12 bulan): baterai tidak dibeli
-  terpisah; untuk setiap drone aktif dihitung pembelian 1 drone baru (membawa baterai baru) dan drone lama menjadi
-  cadangan. Pembelian terjadi di akhir bulan m dan masuk biaya mulai bulan m + 1, sehingga pembelian tepat di akhir
-  horizon (bulan 12 untuk horizon 12 bulan, bulan 60 untuk horizon 60 bulan) tidak dihitung pada horizon itu.
-  Pembelian ulang karena umur drone (life_drone_months) dimatikan agar tidak dihitung ganda.
-  Model siklus (battery_life_cycles) hanya pembanding: bulan saat baterai mencapai umur siklusnya dilaporkan.
-"""
+"""Model biaya S0 dan S1."""
 import math
 
 import numpy as np
@@ -27,7 +6,7 @@ import numpy as np
 SCEN = ["S0", "S1"]
 NAMES = {"S0": "S0 manual", "S1": "S1 drone + TSP"}
 
-# label pos biaya (dipakai juga di laporan; tanpa singkatan)
+# label biaya
 LBL_WAGE = "upah pemanen"
 LBL_FUEL = "bensin motor pemanen"
 LBL_LOSS = "nilai tandan terlewat yang hilang"
@@ -46,7 +25,7 @@ def drone_label(cfg):
 
 
 def replacement_months(cfg, months_long):
-    """Bulan pembelian drone pengganti: 12/k, 2*12/k, ... dan lebih kecil dari horizon (k = battery_replace_per_year)."""
+    """Bulan pembelian drone pengganti."""
     e = cfg["economics"]
     k_year = float(e.get("battery_replace_per_year", 0) or 0)
     if k_year <= 0:
@@ -60,13 +39,13 @@ def replacement_months(cfg, months_long):
 
 
 def battery_month(cfg, n_drone):
-    """Rata-rata biaya pembelian drone pengganti per bulan (untuk baris biaya per bulan)."""
+    """Rata-rata biaya drone pengganti per bulan."""
     e = cfg["economics"]
     return float(e.get("battery_replace_per_year", 0) or 0) * n_drone * e["drone_unit_price"] / 12.0
 
 
 def battery_events(cfg, n_drone, months_long):
-    """Biaya pembelian drone pengganti per bulan (indeks 0..months_long) dan daftar bulannya."""
+    """Biaya drone pengganti per bulan."""
     ev = np.zeros(int(months_long) + 1)
     months = replacement_months(cfg, months_long) if n_drone else []
     for m in months:
@@ -75,8 +54,7 @@ def battery_events(cfg, n_drone, months_long):
 
 
 def battery_cycle_check(cfg, n_drone, sorties_mean, f):
-    """Model siklus (pembanding): siklus per baterai per bulan dan bulan saat baterai mencapai battery_life_cycles.
-    Sortie dibagi rata ke semua baterai drone aktif."""
+    """Model siklus baterai (pembanding)."""
     e = cfg["economics"]
     D = e["cycles_per_month"] * cfg["blocks"]["days_per_cycle"]
     n_batt = n_drone * cfg["s1_drone"]["batteries_per_drone"]
@@ -112,7 +90,7 @@ def costs(cfg, d, lens=None, weather=None):
     F0 = np.mean(d["ride0"]) * fuel_rp_km
     F1 = ((1 - f) * np.mean(d["ride1"]) + f * np.mean(d["ride0"])) * fuel_rp_km
     FN = np.mean(d["fn1"]) * bunch_rp * e["fn_loss_frac"] * (1 - f)
-    # pemanen manual juga bisa melewatkan tandan (utama 0 = melihat semua)
+    # tandan terlewat pemanen manual
     FN0 = np.mean(d["harv0"]) * e.get("manual_miss_frac", 0.0) * bunch_rp * e["fn_loss_frac"]
     FN += f * FN0
 
@@ -153,9 +131,9 @@ def costs(cfg, d, lens=None, weather=None):
         o["capex_total"] = float(sum(o["capex"].values()))
         o["opex_month"] = float(sum(o["opex"].values()))          # rata-rata (baterai dirata-ratakan)
         ev = batt_ev if LBL_BATT in o["opex"] else np.zeros(ML + 1)
-        credit = ev * cover * (np.arange(ML + 1) <= wm)            # garansi (hasil utama: tanggungan 0)
+        credit = ev * cover * (np.arange(ML + 1) <= wm)            # garansi
         base = o["opex_month"] - o["opex"].get(LBL_BATT, 0.0)
-        # beli ulang alat saat umur pakainya habis
+        # beli ulang saat umur habis
         rebuy = np.zeros(ML + 1)
         for k, v in o["capex"].items():
             L = life.get(k)
@@ -163,20 +141,20 @@ def costs(cfg, d, lens=None, weather=None):
                 for mm in range(L, ML, L):
                     rebuy[mm] += v
         o["battery_events"] = ev
-        # pembelian di akhir bulan m masuk biaya mulai bulan m + 1
+        # beli akhir bulan m, biaya bulan m+1
         paid = np.concatenate([[0.0], np.cumsum(ev - credit)[:-1]])
         o["cum_long"] = (o["capex_total"] + np.arange(ML + 1) * base + paid + np.cumsum(rebuy))
         o["cum"] = o["cum_long"][:months + 1].copy()
         o["total_12"] = float(o["cum"][-1])
         o["total_36"] = float(o["cum_long"][MM])
         o["total_long"] = float(o["cum_long"][-1])
-        # biaya per tahun (tahun 1 termasuk modal awal)
+        # biaya per tahun
         pts = o["cum_long"][12::12]
         o["per_year"] = np.diff(np.concatenate([[0.0], pts]))
     for s in ("S1",):
         sav = out["S0"]["opex_month"] - out[s]["opex_month"]
         out[s]["saving_month"] = sav
-        diff = out["S0"]["cum_long"] - out[s]["cum_long"]          # hemat kumulatif dibanding S0
+        diff = out["S0"]["cum_long"] - out[s]["cum_long"]          # hemat kumulatif
         pbm = math.inf
         hit = np.flatnonzero(diff >= 0)
         hit = hit[hit > 0] if len(hit) and diff[0] < 0 else hit
@@ -188,7 +166,7 @@ def costs(cfg, d, lens=None, weather=None):
                 a, b = diff[m - 1], diff[m]
                 pbm = (m - 1) + (0 - a) / (b - a) if b != a else float(m)
         elif sav > 0:
-            pbm = out[s]["capex_total"] / sav                      # perkiraan di luar horizon
+            pbm = out[s]["capex_total"] / sav                      # di luar horizon
         out[s]["payback_month"] = pbm
         out[s]["net_12"] = out["S0"]["total_12"] - out[s]["total_12"]
         out[s]["net_36"] = out["S0"]["total_36"] - out[s]["total_36"]
@@ -200,7 +178,7 @@ def costs(cfg, d, lens=None, weather=None):
 
 
 def breakeven(xs, ys):
-    """Titik x tempat y (penghematan bersih) memotong nol, interpolasi linear."""
+    """Titik impas, interpolasi linear."""
     xs, ys = np.asarray(xs, float), np.asarray(ys, float)
     for i in range(len(xs) - 1):
         if ys[i] == 0:
@@ -213,7 +191,7 @@ def breakeven(xs, ys):
 
 
 def breakeven_text(xs, ys):
-    """(nilai impas atau None, keterangan)."""
+    """Nilai impas dan keterangan."""
     be = breakeven(xs, ys)
     if be is not None:
         return be, "impas"

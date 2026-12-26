@@ -1,4 +1,4 @@
-"""Evaluasi satu hari (satu blok): survei S1 + panen S0 dan S1 + varian sensitivitas + uji 1 drone."""
+"""Evaluasi satu blok per hari."""
 import time
 
 import numpy as np
@@ -15,8 +15,7 @@ def _vals(key, lst, base):
 
 
 def harvest_variants(cfg):
-    """Varian panen untuk sensitivitas (dijalankan per blok), dibaca dari config.
-    Nilai yang sama dengan nilai utama dilewati (memakai hasil utama)."""
+    """Varian panen untuk sensitivitas."""
     sv, h, dt = cfg["sensitivity"], cfg["harvest"], cfg["detection"]
     common = (_vals("harvest.walk_mps", sv["walk_mps"], h["walk_mps"])
               + _vals("harvest.harvest_min_per_tree", sv["harvest_min_per_tree"], h["harvest_min_per_tree"])
@@ -37,7 +36,7 @@ def survey_variants(cfg):
 
 
 def one_drone_tests(cfg, block):
-    """Uji kelayakan 1 drone (bukan skenario utama)."""
+    """Uji 1 drone."""
     rows = []
     for t in cfg["sensitivity"].get("one_drone_tests", []):
         ov = {"s1_drone.fixed_units": 1}
@@ -104,7 +103,7 @@ def _day_in(lst, day):
 
 
 def run_day(cfg, block, sensitivity=True, pdf_dir=None, out_dir=None, figures=True):
-    """Mengembalikan dict: meta, survei, panen utama, varian, uji 1 drone, info gambar."""
+    """Hasil satu blok."""
     t0 = time.perf_counter()
     serp = serpentine_order(block.trees)
     cache = {}

@@ -1,17 +1,12 @@
-"""Survei satu hari sebelum panen dengan drone S1 (baterai, sortie, ganti baterai, pengisian), dan satu lintasan
-motor untuk inventaris posisi pohon (sekali).
-
-Lintasan bolak-balik: 1 lorong = rows_per_lane baris (utama 2), drone/motor berada di tengah
-lorong (±3,9 m dari tiap baris untuk 2 baris). Lorong sejajar sumbu x, putar balik di luar blok.
-"""
+"""Survei drone S1 dan lintasan motor inventaris."""
 import math
 
 import numpy as np
 
 
-# ------------------------------------------------------------------ lorong
+# lorong
 def lanes(block, overshoot, rows_per_lane=2):
-    """Daftar lorong: y lorong, x awal, x akhir (tanpa arah). 1 lorong = rows_per_lane baris."""
+    """Daftar lorong."""
     ys = np.sort(block.trees.groupby("row").y.first().to_numpy())
     k_ = int(rows_per_lane)
     out = []
@@ -30,12 +25,9 @@ def _lane_pts(y, xa, xb, left_to_right):
     return ((xa, y), (xb, y)) if left_to_right else ((xb, y), (xa, y))
 
 
-# ------------------------------------------------------------------ S1 drone
+# S1 drone
 def plan_sorties(lane_y, xa, xb, cfg_d, home, mode, lane_dir0=True):
-    """Bagi lorong (sudah berurutan) menjadi sortie yang muat waktu terbang rencana.
-    mode in_place: sortie berikut mulai dari titik pendaratan sebelumnya.
-    mode return_home: tiap sortie berangkat dan kembali ke home.
-    Mengembalikan list sortie: dict(lanes, flight_s, dist_m, path, takeoff, landing)."""
+    """Bagi lorong ke sortie."""
     v = cfg_d["speed_mps"]
     budget = cfg_d["battery_capacity_min"] * (1 - cfg_d["battery_reserve_frac"]) * 60.0
     turn = cfg_d["turn_s"]
@@ -84,7 +76,7 @@ def plan_sorties(lane_y, xa, xb, cfg_d, home, mode, lane_dir0=True):
 
 
 def schedule_drone(sorties, cfg_d):
-    """Jadwal satu drone: siklus ganti baterai antar sortie, baterai bergiliran, pengisian baterai."""
+    """Jadwal satu drone."""
     B = cfg_d["batteries_per_drone"]
     cyc = cfg_d["cycle_min"] * 60
     chg = cfg_d["charge_min"] * 60
@@ -101,7 +93,7 @@ def schedule_drone(sorties, cfg_d):
         if ready[b] > t:
             wait_total += ready[b] - t
             t = ready[b]
-        # pilot menyusul titik pendaratan berikutnya selama drone terbang
+        # pilot pindah ke titik mendarat berikutnya
         pilot_travel = 0.0
         if prev_land is not None:
             pilot_travel = math.dist(prev_land, s["landing"]) / cfg_d["pilot_motor_mps"]
@@ -173,10 +165,9 @@ def s1_survey(block, cfg, n_units=None):
         drones=drones, mode=mode)
 
 
-# ------------------------------------------------------------------ inventaris posisi pohon (satu kali)
+# inventaris posisi pohon (satu kali)
 def inventory_pass(block, cfg):
-    """Satu lintasan motor ber-RTK melewati semua lorong blok, untuk inventaris posisi pohon (dilakukan sekali).
-    Hanya waktu dan jaraknya yang dipakai, untuk menghitung upah operator inventaris."""
+    """Lintasan motor inventaris pohon."""
     m = cfg["inventaris"]
     lane_y, xa, xb = lanes(block, cfg["s1_drone"]["lane_overshoot_m"])
     path, dist = [], 0.0
@@ -193,7 +184,7 @@ def inventory_pass(block, cfg):
 
 
 def processing_estimate(dist_m, cfg):
-    """Estimasi pengolahan citra semalam di Google Colab Pro."""
+    """Estimasi olah citra di Colab."""
     p = cfg["processing"]
     frames = dist_m / p["frame_spacing_m"]
     gb = frames * p["frame_mb"] / 1024

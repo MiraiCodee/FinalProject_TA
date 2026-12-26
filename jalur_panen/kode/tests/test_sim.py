@@ -1,4 +1,4 @@
-"""Unit test. Jalankan:  python tests/test_sim.py   (atau: python -m pytest -q tests)"""
+"""Unit test: python -m pytest -q tests"""
 import math
 import sys
 from pathlib import Path
@@ -56,7 +56,7 @@ def test_sorties_within_battery():
 
 def test_main_survey_expectations():
     r = s1_survey(B, CFG)
-    # Lito 1: 25 menit efektif per baterai, 3 baterai per drone, 2 drone aktif
+    # Lito 1: 25 menit, 3 baterai, 2 drone
     assert r["lanes_per_sortie"] == 4 and r["n_units"] == 2 and r["makespan_h"] <= 7 and r["n_lanes"] == 102
     assert r["within_limit"]
 
@@ -148,7 +148,7 @@ def test_main_parameters():
 
 
 def test_drone_fleet_and_staff():
-    """2 drone aktif (2 pilot) + 1 cadangan tanpa pilot; tidak ada biaya RTK drone; perawatan atas semua unit."""
+    """2 drone aktif + 1 cadangan."""
     d = _econ_d()
     e = CFG["economics"]
     ec = eco.costs(CFG, d)
@@ -163,21 +163,21 @@ def test_drone_fleet_and_staff():
 
 
 def test_drone_replacement_schedule():
-    """Tiap 12 bulan dihitung 1 drone baru per drone aktif; pembelian di akhir horizon 60 bulan tidak dihitung."""
+    """Drone pengganti tiap 12 bulan."""
     ec = eco.costs(CFG, _econ_d())
     price = CFG["economics"]["drone_unit_price"]
     ev = ec["S1"]["battery_events"]
     assert [int(m) for m in np.flatnonzero(ev)] == [12, 24, 36, 48]
     assert abs(ev.sum() - 4 * 2 * price) < 1 and abs(ev.sum() - 54_400_000) < 1
     assert ec["meta"]["battery_months"] == [12, 24, 36, 48]
-    # pembelian bulan 12 masuk biaya bulan 13, sehingga total 12 bulan tidak memuatnya
+    # pembelian bulan 12 masuk bulan 13
     c = ec["S1"]["cum_long"]
     step = c[1] - c[0]
     assert abs((c[13] - c[12]) - step - 2 * price) < 1 and abs((c[12] - c[11]) - step) < 1
 
 
 def test_battery_cycle_warning():
-    """Model siklus hanya pembanding: 26 sortie per blok habis 300 siklus sebelum 12 bulan -> peringatan."""
+    """Peringatan model siklus."""
     e = CFG["economics"]
     c = eco.battery_cycle_check(CFG, 2, 26.0, e["no_survey_day_frac"])
     D = e["cycles_per_month"] * CFG["blocks"]["days_per_cycle"]
@@ -242,7 +242,7 @@ def _timeline(method, n):
 
 
 def test_timeline_segments_sum():
-    """Jumlah durasi segmen (tanpa menganggur) = total waktu pemanen; dengan menganggur = jam selesai blok."""
+    """Durasi segmen = waktu pemanen."""
     from sim.harvest import SEG_IDLE, SEG_KINDS
     for meth, n in (("S0", 69), ("S1", 62)):
         r, _ = _timeline(meth, n)
@@ -284,7 +284,7 @@ def test_traces_roundtrip_and_figures(tmp_path=None):
 
 
 def test_final_report_numbering_and_language():
-    """Laporan akhir: gambar dan tabel bernomor, semua rujukan terselesaikan, tanpa singkatan (md dan docx)."""
+    """Laporan akhir lengkap."""
     import re as _re
     from sim.final_report import docx_text
     from sim.report import find_abbreviations
@@ -306,7 +306,7 @@ def test_final_report_numbering_and_language():
 
 
 def test_final_report_kepadatan():
-    """Bagian 4.9 memakai kepadatan_gabungan.csv bila diberikan; daftar bernomor docx mulai dari 1 lagi."""
+    """Bagian 4.9 dan nomor daftar docx."""
     import json as _json
     import shutil
     import tempfile

@@ -1,14 +1,4 @@
-"""Koreksi posisi GPS untuk pemetaan pohon sawit.
-
-Isi:
-  1. data       : rekaman terbang acuan (data/data_acuan/log_live.jsonl) + peta pohon + pipeline pemetaan
-  2. error GPS  : pembangkit error GPS Gauss-Markov orde 2 per sumbu (mulai tunak), diskretisasi Van Loan
-  3. grid       : grid correction per range time (Gaussian score)
-  4. Kalman     : Kalman filter per sumbu, state [shift, laju]; jika puncak grid melompat >= BATAS_LONCATAN
-                  dari prediksi, puncak dicari ulang di area lokal sekitar prediksi
-  5. koreksi    : 5 metode (No correction, Grid RT, Grid + Kalman RT, Grid offline, Grid + Kalman offline)
-  6. evaluasi   : residual error (RMS 2D), recall, precision dari pipeline pemetaan
-"""
+"""Koreksi posisi GPS: grid correction + Kalman, 5 metode."""
 import os, sys, io, math, contextlib, argparse
 import numpy as np
 from scipy.linalg import expm
@@ -23,7 +13,7 @@ os.environ.setdefault("AREA_SECTORS", "2")
 
 import config as PRM
 
-# ------------------------------------------------------------------ 1. data
+# 1. data
 with contextlib.redirect_stdout(io.StringIO()):
     import olah_live as O, pipeline_sawit as P
     recs = O.muat(DATA_ACUAN, 1)
@@ -32,21 +22,21 @@ with contextlib.redirect_stdout(io.StringIO()):
     det = O.LogDetector(recs)                                       # deteksi YOLO yang tersimpan di log
 t = np.array([r["t"] for r in recs])                                # waktu frame (s simulasi)
 
-# ------------------------------------------------------------------ 2. error GPS GM2
+# 2. error GPS GM2
 BETA, SIGMA = PRM.BETA, PRM.SIGMA
 Ac = np.array([[0, 1], [-BETA**2, -2 * BETA]]); Gc = np.array([[0], [1]]); QC = 4 * BETA**3 * SIGMA**2
 P_INF = np.diag([SIGMA**2, BETA**2 * SIGMA**2])                    # kovarians tunak: [posisi, laju]
 
 
 def diskret(dt):
-    """Model kontinu x' = v, v' = -b^2 x - 2b v + w  ->  s_k = F s_(k-1) + w_k, cov(w) = Q (Van Loan 1978)."""
+    """Diskretisasi GM2 (Van Loan)."""
     M = np.zeros((4, 4)); M[:2, :2] = -Ac; M[:2, 2:] = Gc @ Gc.T * QC; M[2:, 2:] = Ac.T
     E = expm(M * dt); F = E[2:, 2:].T; Q = F @ E[:2, 2:]
     return F, (Q + Q.T) / 2
 
 
 def galat(seed):
-    """Error GPS (x, y) per frame untuk satu seed, dan baris pose yang sudah diberi error."""
+    """Error GPS per frame untuk satu seed."""
     rng = np.random.default_rng(seed)
     e = np.zeros((len(t), 2)); L = np.linalg.cholesky(P_INF)
     s = [L @ rng.normal(size=2) for _ in range(2)]
@@ -58,7 +48,7 @@ def galat(seed):
     return e, [P.perturb_row(r["row"], [e[i, 0], e[i, 1], 0, 0]) for i, r in enumerate(recs)]
 
 
-# ------------------------------------------------------------------ 3. grid correction
+# 3. grid correction
 def setelan(T=None):
     T = PRM.RANGE_TIME if T is None else T
     return dict(T=T, hop=T, sigma=PRM.KERNEL, langkah=PRM.LANGKAH, rentang=PRM.RENTANG,
@@ -66,15 +56,13 @@ def setelan(T=None):
 
 
 def sinar(rows):
-    """Ray tiap deteksi YOLO: (waktu, arah ux, uy, jarak tegak lurus ray ke tiap batang di depan kamera)."""
+    """Ray tiap deteksi YOLO."""
     with contextlib.redirect_stdout(io.StringIO()):
         return O.kumpulkan_sinar(rows, recs, db, par, PRM.JARAK_MAKS)
 
 
 def grid_per_range_time(sn, k):
-    """Per range time [a, a+T): skor Gaussian exp(-d^2 / (2 kernel^2)) di setiap titik grid ±rentang,
-    d = jarak ray ke batang terdekat setelah posisi drone digeser. Range time dengan ray < min_det dilewati.
-    Hasil: h = [t_tengah, dx, dy] puncak grid per range time, gx, gy (titik grid), dan skor per range time."""
+    """Grid correction per range time."""
     ts = np.array([x[0] for x in sn])
     g = np.arange(-k["rentang"], k["rentang"] + 1e-9, k["langkah"]); gx, gy = [a.ravel() for a in np.meshgrid(g, g)]
     h, skor_list = [], []
@@ -96,12 +84,9 @@ def grid_per_range_time(sn, k):
     return np.array(h), gx, gy, skor_list
 
 
-# ------------------------------------------------------------------ 4. Kalman filter
+# 4. Kalman filter
 def kalman(h, gx, gy, skor_list, R):
-    """Kalman filter per sumbu, state [shift, laju], model GM2. Measurement = puncak grid per range time.
-    Jika puncak grid berjarak >= BATAS_LONCATAN dari prediksi (salah satu sumbu), puncak dicari ulang hanya
-    di titik grid yang berjarak < BATAS_LONCATAN dari prediksi. Hasil: state per range time (n, sumbu, [shift, laju])
-    dan jumlah pencarian ulang."""
+    """Kalman per sumbu, cari ulang lokal jika puncak meloncat."""
     n = len(h); B = PRM.BATAS_LONCATAN; H = np.array([[1.0, 0.0]])
     x = [np.zeros(2), np.zeros(2)]; Pm = [P_INF.copy(), P_INF.copy()]
     xf = np.zeros((n, 2, 2)); n_ulang = 0
@@ -122,9 +107,9 @@ def kalman(h, gx, gy, skor_list, R):
     return xf, n_ulang
 
 
-# ------------------------------------------------------------------ 5. koreksi (5 metode)
+# 5. koreksi (5 metode)
 def koreksi(e, rows, R, k=None):
-    """Koreksi posisi per frame untuk 5 metode. Semua metode memakai hasil grid yang sama."""
+    """Koreksi per frame untuk 5 metode."""
     k = k or setelan(); T = k["T"]
     h, gx, gy, skor_list = grid_per_range_time(sinar(rows), k)
     tc = h[:, 0]
@@ -142,9 +127,9 @@ def koreksi(e, rows, R, k=None):
     return h, C, n_ulang
 
 
-# ------------------------------------------------------------------ 6. evaluasi
+# 6. evaluasi
 def evaluasi(e, rows, c):
-    """Jalankan pipeline pemetaan dengan pose terkoreksi. Residual = RMS 2D (error + koreksi) sepanjang terbang."""
+    """Jalankan pipeline dengan pose terkoreksi."""
     out = [dict(row, iris_x=float(row["iris_x"]) + dx, iris_y=float(row["iris_y"]) + dy) for row, (dx, dy) in zip(rows, c)]
     pipe = P.Pipeline(db, det, par)
     with contextlib.redirect_stdout(io.StringIO()):

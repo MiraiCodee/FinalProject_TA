@@ -1,10 +1,4 @@
-"""Laporan akhir bergaya Bab 4 tugas akhir: LAPORAN_AKHIR.md dan LAPORAN_AKHIR.docx.
-
-Satu model dokumen (daftar elemen) dirender ke Markdown dan Word, sehingga isi, urutan, dan
-penomoran gambar dan tabel selalu sama. Rujukan di teks ditulis [[gambar:kunci]] atau [[tabel:kunci]]
-lalu diganti menjadi "Gambar 4.x" atau "Tabel 4.x" sesuai urutan kemunculan.
-Semua angka dibaca dari config.yaml, ringkasan simulasi, dan tabel hasil (tidak ditulis di kode).
-"""
+"""Laporan akhir (md dan docx)."""
 import json
 import math
 import re
@@ -21,7 +15,7 @@ KIND_ROWS = ["jalan kaki", "naik motor", "naik dan turun motor", "memeriksa poho
              "panen", "setor ke titik kumpul", "bongkar", "menganggur"]
 
 
-# ------------------------------------------------------------------ model dokumen
+# model dokumen
 class Doc:
     def __init__(self, base):
         self.base = Path(base)
@@ -45,7 +39,7 @@ class Doc:
     def table(self, key, title, headers, rows, note=None):
         self.el.append(("table", key, title, headers, [[str(c) for c in r] for r in rows], note))
 
-    # -------------------------------------------------- penomoran
+    # penomoran
     def numbering(self):
         num = {}
         nf = nt = 0
@@ -64,7 +58,7 @@ class Doc:
             return num.get(k, "(tidak tersedia)")
         return re.sub(r"\[\[(gambar|tabel):([\w\-]+)\]\]", rep, text)
 
-    # -------------------------------------------------- Markdown
+    # Markdown
     def to_markdown(self):
         num = self.numbering()
         L = []
@@ -93,7 +87,7 @@ class Doc:
                 L.append("")
         return "\n".join(L) + "\n"
 
-    # -------------------------------------------------- Word
+    # Word
     def to_docx(self, path):
         from docx import Document
         from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -128,8 +122,7 @@ class Doc:
                 para = d.add_paragraph(self.resolve(e[1], num))
                 para.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
             elif e[0] == "list":
-                # Daftar bernomor ditulis manual agar penomoran mulai dari 1 di setiap daftar
-                # (gaya "List Number" Word melanjutkan nomor dari daftar sebelumnya).
+                # nomor daftar ditulis manual
                 for k, it in enumerate(e[1], 1):
                     if e[2]:
                         para = d.add_paragraph(f"{k}.\t{self.resolve(it, num)}")
@@ -170,7 +163,7 @@ class Doc:
                     run.font.size = Pt(9)
                     c.paragraphs[0].paragraph_format.line_spacing = 1.0
                     c.paragraphs[0].paragraph_format.keep_with_next = True
-                # baris judul kolom diulang di halaman berikutnya dan baris tidak terpotong
+                # ulang judul kolom, baris tidak terpotong
                 from docx.oxml import OxmlElement
                 trpr = t.rows[0]._tr.get_or_add_trPr()
                 hdr = OxmlElement("w:tblHeader")
@@ -198,7 +191,7 @@ class Doc:
 
 
 def docx_text(path):
-    """Seluruh teks dokumen Word (paragraf dan sel tabel), untuk pemeriksaan singkatan."""
+    """Teks lengkap docx."""
     from docx import Document
     d = Document(str(path))
     parts = [p.text for p in d.paragraphs]
@@ -208,9 +201,9 @@ def docx_text(path):
     return "\n".join(parts)
 
 
-# ------------------------------------------------------------------ bantuan
+# bantuan
 def _day_fig(out, name):
-    """Gambar hari 1 bila ada, selain itu hari pertama yang tersedia."""
+    """Gambar hari pertama yang ada."""
     folder = Path(out) / "grafik" / "rute"
     for d in range(1, 11):
         rel = f"grafik/rute/{name}_hari_{d:02d}.png"
@@ -236,7 +229,7 @@ def _cmp(v):
 
 
 def rpa(x):
-    """Rupiah otomatis: miliar bila nilainya 1 miliar atau lebih, selain itu juta."""
+    """Format rupiah juta atau miliar."""
     try:
         return rp(x, "miliar") if abs(float(x)) >= 1e9 else rp(x)
     except (TypeError, ValueError):
@@ -244,9 +237,7 @@ def rpa(x):
 
 
 def kepadatan_text(k):
-    """Kalimat bagian 4.9 dari kepadatan_gabungan.csv: pengurangan pemanen, hemat bersih S1 60 bulan tiap kepadatan,
-    dan selisih terbesar antar-kepadatan. Kata "hanya" dipakai bila selisih itu kurang dari 5% dari hemat bersih
-    terkecil (dan hemat bersih terkecil positif)."""
+    """Kalimat bagian 4.9 dari kepadatan_gabungan.csv."""
     k = k.sort_values("pohon_matang_persen")
     hi, lo = k.iloc[-1], k.iloc[0]
     txt = (f"Pada kepadatan {f(hi.pohon_matang_persen, 1)}% pengurangan pemanen {f(hi.pengurangan_persen, 1)}%, sedangkan "
@@ -272,7 +263,7 @@ def kepadatan_text(k):
     return txt
 
 
-# ------------------------------------------------------------------ isi laporan
+# isi laporan
 def build(cfg, S, out, kepadatan=None):
     out = Path(out)
     X = _load(cfg, S, out)
@@ -294,7 +285,7 @@ def build(cfg, S, out, kepadatan=None):
         D.p("Catatan: laporan ini dibuat dari simulasi mode cepat, sehingga sensitivitas, titik impas, dan dekomposisi "
             "penghematan belum dihitung.")
 
-    # ---------------------------------------------------------------- 4.1
+    # 4.1
     D.h(2, f"{CHAPTER}.1 Data Kebun dan Pembagian Blok Harian")
     D.p(f"Data pohon berasal dari tree_ground_truth.csv berisi {f(v['pohon'], 0)} pohon pada {f(v['sektor_index'], 0)} "
         f"sektor berukuran {cfg['data']['sector_size_m']} x {cfg['data']['sector_size_m']} m. Jumlah pohon, pohon campuran, "
@@ -309,7 +300,7 @@ def build(cfg, S, out, kepadatan=None):
             [[int(r.hari), f(r.luas_ha, 2), f(r.pohon, 0), f(r.pohon_matang, 0), yn(r.berisi_S_000_000)]
              for r in blocks.itertuples()])
 
-    # ---------------------------------------------------------------- 4.2
+    # 4.2
     D.h(2, f"{CHAPTER}.2 Skenario dan Asumsi")
     D.p("Dua skenario yang dibandingkan dirangkum pada [[tabel:skenario]]. Asumsi yang dipakai beserta statusnya ditunjukkan pada [[tabel:asumsi]]; tanda [A] "
         "berarti asumsi yang belum divalidasi data lapangan.")
@@ -323,7 +314,7 @@ def build(cfg, S, out, kepadatan=None):
     D.table("asumsi", "Parameter, nilai, dan status asumsi", ["Parameter", "Nilai", "Status atau sumber"],
             [list(r) for r in _assumptions(cfg, S)])
 
-    # ---------------------------------------------------------------- 4.3
+    # 4.3
     D.h(2, f"{CHAPTER}.3 Survei Satu Hari Sebelum Panen")
     lim = d1["survey_hours_limit"]
     smax = float(days.s1_survei_jam.max())
@@ -373,7 +364,7 @@ def build(cfg, S, out, kepadatan=None):
         f"({'masuk' if str(base.proses_ok) in ('True', '1', 'true') else 'melebihi'} batas semalam "
         f"{cfg['processing']['overnight_limit_h']} jam). Angka ini sangat bergantung pada kecepatan internet kebun.")
 
-    # ---------------------------------------------------------------- 4.4
+    # 4.4
     D.h(2, f"{CHAPTER}.4 Rute dan Pembagian Kerja Pemanen")
     rel, dday = _day_fig(out, "rute")
     info = _fig_info(S, dday) if dday else {}
@@ -416,7 +407,7 @@ def build(cfg, S, out, kepadatan=None):
             [[int(float(r.hari)), f(r.tsp_nn_km, 1), f(r.tsp_opt_km, 1), f(r.tsp_perbaikan_pct, 1), f(r.tsp_vs_mst, 2)]
              for r in days.itertuples()])
 
-    # ---------------------------------------------------------------- 4.5
+    # 4.5
     D.h(2, f"{CHAPTER}.5 Waktu Kerja Pemanen")
     red = (1 - mean.N1 / mean.N0) * 100
     D.p(f"Jumlah pemanen minimum agar seluruh blok selesai dalam {f(hv['work_hours'], 0)} jam ditunjukkan pada "
@@ -467,7 +458,7 @@ def build(cfg, S, out, kepadatan=None):
                  ["dengan berbagi beban (utama)", f(dec["pemanen_S0_ws"], 1), f(dec["pemanen_S1_ws"], 1),
                   f(dec["hemat_a_cek_dilewati"], 1)]])
 
-    # ---------------------------------------------------------------- 4.6
+    # 4.6
     D.h(2, f"{CHAPTER}.6 Biaya dan Waktu Balik Modal")
     lens_lab = "jumlah orang per hari kerja" if e["main_lens"] == "A" else "jam-orang"
     D.p(f"Biaya dihitung per bulan dengan upah harian = upah bulanan dibagi {e['hk_per_month']} hari kerja, dan upah "
@@ -500,7 +491,7 @@ def build(cfg, S, out, kepadatan=None):
         D.table("pembanding", "Hemat bersih 12 bulan pada cara hitung pembanding",
                 ["Cara hitung", "Skenario", "Hemat bersih 12 bulan", "Balik modal"], alt)
 
-    # ---------------------------------------------------------------- 4.7
+    # 4.7
     D.h(2, f"{CHAPTER}.7 Proyeksi 3 dan 5 Tahun")
     D.p(drone_text(cfg, meta) + " Harga dan upah dianggap tetap tanpa inflasi dan diskonto. "
         "Biaya per tahun ditunjukkan pada [[tabel:pertahun]], kurva kumulatif pada [[gambar:limatahun]], dan "
@@ -518,7 +509,7 @@ def build(cfg, S, out, kepadatan=None):
     D.fig("pertahun", "grafik/biaya_per_tahun.png", "Hemat bersih per tahun dibanding S0")
     D.p(f"Dalam 3 tahun, hemat bersih S1 adalah {rpa(E['S1']['net36'])}; dalam 5 tahun {rpa(E['S1']['net60'])}.")
 
-    # ---------------------------------------------------------------- 4.8
+    # 4.8
     D.h(2, f"{CHAPTER}.8 Sensitivitas dan Titik Impas")
     imp = pd.DataFrame(S.get("titik_impas") or [])
     if imp.empty:
@@ -583,7 +574,7 @@ def build(cfg, S, out, kepadatan=None):
                         [[pct(r.x, 0), f(r.N0, 1), f(r.N1, 1), rpa(r.hemat_bersih60_S1), rpa(r.hemat_bersih12_S1)]
                          for r in mm.sort_values("x").itertuples()])
 
-    # ---------------------------------------------------------------- 4.9
+    # 4.9
     D.h(2, f"{CHAPTER}.9 Pengaruh Kepadatan Pohon Matang")
     kp = Path(kepadatan) if kepadatan else None
     if kp is not None and kp.exists():
@@ -600,7 +591,7 @@ def build(cfg, S, out, kepadatan=None):
         D.p("Analisis kepadatan pohon matang dijalankan terpisah dengan gabung_kepadatan.py; berkas "
             "kepadatan_gabungan.csv belum diberikan saat laporan ini dibuat.")
 
-    # ---------------------------------------------------------------- 4.10
+    # 4.10
     D.h(2, f"{CHAPTER}.10 Pembahasan")
     s0p, s1p = pw.get("S0", {}), pw.get("S1", {})
     src = (f"Peta mengurangi kebutuhan pemanen sekitar {f(red, 0)}% karena pemanen tidak lagi berhenti dan berjalan ke "
@@ -635,7 +626,7 @@ def build(cfg, S, out, kepadatan=None):
             f"{rp(fx.loc['S1', 'hemat_bersih_12_bulan'])}. Bila kebun membayar premi per tandan, "
             "penghematan upah dapat jauh lebih kecil.")
 
-    # ---------------------------------------------------------------- 4.11
+    # 4.11
     D.h(2, f"{CHAPTER}.11 Keterbatasan dan Data Lapangan yang Dibutuhkan")
     D.p("Keterbatasan model:")
     cyc_lim = cycle_cost_text(cfg, E, float(mean.s1_sortie), money=rpa, rumus=False)
@@ -644,7 +635,7 @@ def build(cfg, S, out, kepadatan=None):
     D.p("Data lapangan yang dibutuhkan untuk memvalidasi hasil:")
     D.bullets(FIELD_DATA, ordered=True)
 
-    # ---------------------------------------------------------------- kesimpulan
+    # kesimpulan
     D.h(2, "Kesimpulan Bab")
     concl = [f"Dengan peta pohon matang, kebutuhan pemanen per blok turun dari {f(mean.N0, 1)} menjadi {f(mean.N1, 1)} "
              f"orang ({f(red, 1)}%) dan jam-orang turun {f((1 - mean.ph1 / mean.ph0) * 100, 1)}%."]
@@ -664,7 +655,7 @@ def build(cfg, S, out, kepadatan=None):
     concl.append(s1txt + ".")
     D.bullets(concl, ordered=True)
 
-    # ---------------------------------------------------------------- lampiran
+    # lampiran
     folder = out / "grafik" / "rute"
     extra = sorted(p.name for p in folder.glob("*.png")) if folder.exists() else []
     used = {e[2].split("/")[-1] for e in D.el if e[0] == "fig"}

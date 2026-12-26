@@ -1,7 +1,5 @@
-"""Pelatihan YOLOv8n untuk deteksi tandan sawit (2 kelas: tidak_siap_panen, siap_panen).
-Setelan lengkap yang dipakai ada di train_args.yaml (dijalankan di Google Colab, GPU).
-Pakai: python latih_yolo.py [--data dataset_yolo/data.yaml]   -> yolo_runs/sawit_v1_640/weights/best.pt
-Dataset tidak disertakan di repositori ini."""
+"""Latih YOLOv8n (2 kelas).
+Pakai: python latih_yolo.py [--data data.yaml]"""
 import argparse
 from ultralytics import YOLO
 
