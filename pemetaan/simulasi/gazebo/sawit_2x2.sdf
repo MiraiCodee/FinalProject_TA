@@ -138,9 +138,6 @@
       <pose>25.000 75.000 0 0 0 0</pose>
       <static>true</static>
       <link name="ground_link">
-        <collision name="ground_collision">
-          <geometry><plane><normal>0 0 1</normal><size>50.0 50.0</size></plane></geometry>
-        </collision>
         <visual name="ground_visual">
           <geometry><plane><normal>0 0 1</normal><size>50.0 50.0</size></plane></geometry>
           <material>
@@ -154,9 +151,6 @@
       <pose>75.000 25.000 0 0 0 0</pose>
       <static>true</static>
       <link name="ground_link">
-        <collision name="ground_collision">
-          <geometry><plane><normal>0 0 1</normal><size>50.0 50.0</size></plane></geometry>
-        </collision>
         <visual name="ground_visual">
           <geometry><plane><normal>0 0 1</normal><size>50.0 50.0</size></plane></geometry>
           <material>
@@ -170,9 +164,6 @@
       <pose>75.000 75.000 0 0 0 0</pose>
       <static>true</static>
       <link name="ground_link">
-        <collision name="ground_collision">
-          <geometry><plane><normal>0 0 1</normal><size>50.0 50.0</size></plane></geometry>
-        </collision>
         <visual name="ground_visual">
           <geometry><plane><normal>0 0 1</normal><size>50.0 50.0</size></plane></geometry>
           <material>

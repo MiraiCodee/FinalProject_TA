@@ -53,6 +53,7 @@ Letakkan gambar tekstur sendiri dengan nama `fruit_ripe.png` dan `fruit_unripe.p
 | `kode/sweep_T.py` | pemilihan range time T (5–30 s): rata-rata residual error Kalman terkecil, aturan 1 SE |
 | `kode/uji_final.py` | uji 5 metode pada test seeds 1000–1029 |
 | `kode/ringkas.py` | rata-rata ± SD dan jumlah seed menang |
+| `kode/demo_1seed.py` | demo 1 seed, 5 metode |
 | `model_error_gps/pilih_model_error.m` | pemilihan model error GPS dari log PX4 drone diam |
 
 Lima metode: No correction, Grid correction (real-time dan offline), Grid correction + Kalman filter (real-time dan offline).
@@ -66,8 +67,8 @@ python ringkas.py            # -> ../hasil/RINGKASAN_UJI.txt
 python sweep_T.py            # -> ../hasil/sweep_T/RINGKASAN_SWEEP_T.txt
 ```
 
-Data yang dibutuhkan (tidak disertakan) di `pemetaan/data/`: `data_acuan/log_live.jsonl` (rekaman terbang acuan),
-`tree_ground_truth_gps.csv` (peta pohon dari generator), dan `geo_origin.json`.
+Data di `pemetaan/data/`: rekaman terbang acuan `data_acuan/log_live.jsonl` (4.511 frame) dan peta pohon `tree_ground_truth_gps.csv`.
+Hasil uji akhir T = 10 s ada di `pemetaan/acuan/`. Cara menjalankan demo: [pemetaan/JALANKAN.md](pemetaan/JALANKAN.md).
 
 ## Jalur panen
 
@@ -86,9 +87,8 @@ python jalankan.py --T 9 --seed 144      # -> ../hasil/T9_seed144/
 python ringkas.py
 ```
 
-Data yang dibutuhkan (tidak disertakan) di `jalur_panen/data/`: `tree_ground_truth.csv`, `ground_truth.csv`,
-`sector_index.csv`, `geo_origin.json` (keluaran `generate_farm_v2.py`).
+Data kebun di `jalur_panen/data/` (keluaran `generate_farm_v2.py`).
 
 ## Yang tidak disertakan
 
-Dataset citra, bobot model (`best.pt`), video, log `.ulg` mentah, dan hasil run.
+Dataset citra, tekstur tandan, video, dan log GPS asli.
