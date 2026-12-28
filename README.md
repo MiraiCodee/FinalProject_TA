@@ -36,7 +36,8 @@ Letakkan gambar tekstur sendiri dengan nama `fruit_ripe.png` dan `fruit_unripe.p
 
 | File | Fungsi |
 |---|---|
-| `kode/pipeline_sawit.py` | `live`: kamera Gazebo -> YOLO -> Kalman tracking -> asosiasi Tree ID -> voting kelas -> peta 2D; menyimpan `log_live.jsonl` |
+| `kode/pipeline_sawit.py` | YOLO -> pelacak -> asosiasi Tree ID -> voting kelas -> peta 2D |
+| `botsort/` | pelacak BoT-SORT (dipakai di buku), terbang live, uji lengkap, demo |
 | `kode/olah_live.py` | mengolah ulang `log_live.jsonl` setelah terbang (tanpa Gazebo dan tanpa menjalankan YOLO ulang) |
 | `kode/overlay_pohon.py` | model kamera pinhole dan proyeksi pohon ke citra |
 | `yolo/buat_label_yolo.py` | label YOLO otomatis dari posisi tandan di world |
@@ -50,25 +51,20 @@ Letakkan gambar tekstur sendiri dengan nama `fruit_ripe.png` dan `fruit_unripe.p
 | `kode/config.py` | semua parameter (β 0,0425 /s, σ 1,5 m, range time 10 s, search range ±4,25 m, step 0,25 m, kernel 0,5 m, seed) |
 | `kode/koreksi.py` | error GPS Gauss-Markov orde 2, grid correction per range time, Kalman filter, 5 metode, evaluasi |
 | `kode/kalibrasi_R.py` | kalibrasi measurement noise R dari calibration seeds 2026–2035 |
-| `kode/sweep_T.py` | pemilihan range time T (5–30 s): rata-rata residual error Kalman terkecil, aturan 1 SE |
-| `kode/uji_final.py` | uji 5 metode pada test seeds 1000–1029 |
-| `kode/ringkas.py` | rata-rata ± SD dan jumlah seed menang |
-| `kode/demo_1seed.py` | demo 1 seed, 5 metode |
+| `botsort/uji_lengkap.py` | R tiap T, sweep T (5–30 s, aturan 1 SE), uji akhir test seeds 1000–1029 |
+| `botsort/demo_1seed.py` | demo 1 seed, 5 metode |
 | `model_error_gps/pilih_model_error.m` | pemilihan model error GPS dari log PX4 drone diam |
 
 Lima metode: No correction, Grid correction (real-time dan offline), Grid correction + Kalman filter (real-time dan offline).
 
 ```bash
-cd pemetaan/kode
-export AREA_SECTORS=2
-python kalibrasi_R.py        # -> ../hasil/R_final.txt
-python uji_final.py          # -> ../hasil/semua.jsonl (T = 10 s, R = 0,1647 m²)
-python ringkas.py            # -> ../hasil/RINGKASAN_UJI.txt
-python sweep_T.py            # -> ../hasil/sweep_T/RINGKASAN_SWEEP_T.txt
+cd pemetaan/botsort
+python uji_lengkap.py --proses 4   # T = 10 s, R = 0,1629 m²
+python demo_1seed.py --seed 1000
 ```
 
-Data di `pemetaan/data/`: rekaman terbang acuan `data_acuan/log_live.jsonl` (4.511 frame) dan peta pohon `tree_ground_truth_gps.csv`.
-Hasil uji akhir T = 10 s ada di `pemetaan/acuan/`. Cara menjalankan demo: [pemetaan/JALANKAN.md](pemetaan/JALANKAN.md).
+Data di `pemetaan/data/`: rekaman terbang 27 Des 2026 `data_acuan/` (4.512 frame, BoT-SORT) dan peta pohon `tree_ground_truth_gps.csv`.
+Hasil acuan (R, sweep T, uji akhir T = 10 s) ada di `pemetaan/acuan/`. Model YOLO: `pemetaan/yolo/best.pt`. Cara menjalankan demo: [pemetaan/JALANKAN.md](pemetaan/JALANKAN.md).
 
 ## Jalur panen
 

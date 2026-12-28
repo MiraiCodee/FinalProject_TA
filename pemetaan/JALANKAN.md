@@ -3,17 +3,17 @@
 ## A. Koreksi GPS 1 seed (tanpa Gazebo, sekitar 1 menit)
 
 ```bash
-cd pemetaan/kode
+cd pemetaan/botsort
 python demo_1seed.py              # seed 1000
 python demo_1seed.py --seed 1007  # seed uji lain, 1000 sampai 1029
 ```
 
-Memakai rekaman terbang `data/data_acuan/log_live.jsonl` dan R di `acuan/R_final.txt`.
+Rekaman `data/data_acuan/` (27 Des 2026), pelacak BoT-SORT, R di `acuan/R_final.txt`.
 Kolom `acuan` adalah hasil uji akhir T = 10 s (`acuan/semua_T10.jsonl`), angkanya harus sama.
 
 ## C. Terbang live di Gazebo (Ubuntu, 4 terminal)
 
-Perlu Gazebo Harmonic, ArduPilot SITL, plugin `ardupilot_gazebo`, dan `best.pt` di `pemetaan/yolo/`.
+Perlu Gazebo Harmonic, ArduPilot SITL, plugin `ardupilot_gazebo`, dan Ultralytics 8.4.172.
 Tekstur tandan tidak disertakan, letakkan sendiri di `simulasi/gazebo/models/*/materials/textures/`.
 
 Terminal 1, Gazebo:
@@ -35,11 +35,11 @@ cd ~/ardupilot
 ./Tools/autotest/sim_vehicle.py -v ArduCopter -f gazebo-iris --model JSON --console -N -l $LOC --out=udp:127.0.0.1:14560
 ```
 
-Terminal 3, YOLO dan peta pohon:
+Terminal 3, YOLO, BoT-SORT, dan peta pohon:
 
 ```bash
-cd pemetaan/kode
-AREA_SECTORS=2 python3 pipeline_sawit.py live ../yolo/best.pt --assoc-h 2.0 --min-hits 2 --min-ripe 1 --ripe-margin 0.1 --video
+bash pemetaan/botsort/tab3_botsort.sh cek   # sekali, cek tanpa Gazebo
+bash pemetaan/botsort/tab3_botsort.sh
 ```
 
 Terminal 4, misi (setelah GPS SITL siap):
@@ -50,4 +50,4 @@ ROUTE_MODULE=route_area AREA_SECTORS=2 SPEED=2.0 python3 misi_waypoint.py
 ```
 
 Selesai: Ctrl+C di terminal 3, lalu terminal 2 dan 1.
-Hasil terbang ada di `pemetaan/hasil/live_<tanggal>_<jam>/`.
+Hasil terbang ada di `pemetaan/hasil/live_botsort_<tanggal>_<jam>/`. Potong dulu dengan `botsort/potong_log.py` sebelum diuji.

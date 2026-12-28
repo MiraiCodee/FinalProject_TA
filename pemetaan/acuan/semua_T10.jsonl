@@ -1,150 +1,300 @@
-{"metode": "no_correction", "seed": 1000, "T": 10.0, "n_cari_ulang": 2, "rms": 1.8872, "tp": 24, "fp": 6, "fn": 6, "P": 0.8, "R": 0.8}
-{"metode": "grid_rt", "seed": 1000, "T": 10.0, "n_cari_ulang": 2, "rms": 1.1093, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
-{"metode": "grid_offline", "seed": 1000, "T": 10.0, "n_cari_ulang": 2, "rms": 1.2129, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1000, "T": 10.0, "n_cari_ulang": 2, "rms": 0.9986, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
-{"metode": "grid_kalman_offline", "seed": 1000, "T": 10.0, "n_cari_ulang": 2, "rms": 0.8678, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1001, "T": 10.0, "n_cari_ulang": 1, "rms": 2.2916, "tp": 26, "fp": 6, "fn": 4, "P": 0.812, "R": 0.867}
-{"metode": "grid_rt", "seed": 1001, "T": 10.0, "n_cari_ulang": 1, "rms": 0.993, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1001, "T": 10.0, "n_cari_ulang": 1, "rms": 0.7573, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1001, "T": 10.0, "n_cari_ulang": 1, "rms": 1.0402, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1001, "T": 10.0, "n_cari_ulang": 1, "rms": 0.9318, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1002, "T": 10.0, "n_cari_ulang": 2, "rms": 2.0292, "tp": 23, "fp": 7, "fn": 7, "P": 0.767, "R": 0.767}
-{"metode": "grid_rt", "seed": 1002, "T": 10.0, "n_cari_ulang": 2, "rms": 1.2831, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_offline", "seed": 1002, "T": 10.0, "n_cari_ulang": 2, "rms": 1.2679, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1002, "T": 10.0, "n_cari_ulang": 2, "rms": 1.0481, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1002, "T": 10.0, "n_cari_ulang": 2, "rms": 0.866, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1003, "T": 10.0, "n_cari_ulang": 4, "rms": 2.8357, "tp": 23, "fp": 4, "fn": 7, "P": 0.852, "R": 0.767}
-{"metode": "grid_rt", "seed": 1003, "T": 10.0, "n_cari_ulang": 4, "rms": 2.3215, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1003, "T": 10.0, "n_cari_ulang": 4, "rms": 2.1844, "tp": 28, "fp": 3, "fn": 2, "P": 0.903, "R": 0.933}
-{"metode": "grid_kalman_rt", "seed": 1003, "T": 10.0, "n_cari_ulang": 4, "rms": 1.0332, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
-{"metode": "grid_kalman_offline", "seed": 1003, "T": 10.0, "n_cari_ulang": 4, "rms": 0.8581, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1004, "T": 10.0, "n_cari_ulang": 3, "rms": 2.0757, "tp": 27, "fp": 3, "fn": 3, "P": 0.9, "R": 0.9}
-{"metode": "grid_rt", "seed": 1004, "T": 10.0, "n_cari_ulang": 3, "rms": 1.3533, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1004, "T": 10.0, "n_cari_ulang": 3, "rms": 1.2513, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1004, "T": 10.0, "n_cari_ulang": 3, "rms": 0.9048, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1004, "T": 10.0, "n_cari_ulang": 3, "rms": 0.7027, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1005, "T": 10.0, "n_cari_ulang": 1, "rms": 1.4451, "tp": 29, "fp": 0, "fn": 1, "P": 1.0, "R": 0.967}
-{"metode": "grid_rt", "seed": 1005, "T": 10.0, "n_cari_ulang": 1, "rms": 0.9474, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1005, "T": 10.0, "n_cari_ulang": 1, "rms": 0.7878, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1005, "T": 10.0, "n_cari_ulang": 1, "rms": 0.9078, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1005, "T": 10.0, "n_cari_ulang": 1, "rms": 0.8205, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1006, "T": 10.0, "n_cari_ulang": 3, "rms": 1.9542, "tp": 24, "fp": 7, "fn": 6, "P": 0.774, "R": 0.8}
-{"metode": "grid_rt", "seed": 1006, "T": 10.0, "n_cari_ulang": 3, "rms": 1.5245, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_offline", "seed": 1006, "T": 10.0, "n_cari_ulang": 3, "rms": 1.3602, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1006, "T": 10.0, "n_cari_ulang": 3, "rms": 0.994, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1006, "T": 10.0, "n_cari_ulang": 3, "rms": 0.7071, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1007, "T": 10.0, "n_cari_ulang": 3, "rms": 1.9104, "tp": 26, "fp": 3, "fn": 4, "P": 0.897, "R": 0.867}
-{"metode": "grid_rt", "seed": 1007, "T": 10.0, "n_cari_ulang": 3, "rms": 1.8224, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1007, "T": 10.0, "n_cari_ulang": 3, "rms": 1.6218, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1007, "T": 10.0, "n_cari_ulang": 3, "rms": 0.9413, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1007, "T": 10.0, "n_cari_ulang": 3, "rms": 0.8062, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1008, "T": 10.0, "n_cari_ulang": 3, "rms": 1.6877, "tp": 27, "fp": 7, "fn": 3, "P": 0.794, "R": 0.9}
-{"metode": "grid_rt", "seed": 1008, "T": 10.0, "n_cari_ulang": 3, "rms": 1.2497, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_offline", "seed": 1008, "T": 10.0, "n_cari_ulang": 3, "rms": 1.0287, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1008, "T": 10.0, "n_cari_ulang": 3, "rms": 1.0069, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1008, "T": 10.0, "n_cari_ulang": 3, "rms": 0.6636, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1009, "T": 10.0, "n_cari_ulang": 2, "rms": 2.4662, "tp": 19, "fp": 13, "fn": 11, "P": 0.594, "R": 0.633}
-{"metode": "grid_rt", "seed": 1009, "T": 10.0, "n_cari_ulang": 2, "rms": 1.2653, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1009, "T": 10.0, "n_cari_ulang": 2, "rms": 1.121, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1009, "T": 10.0, "n_cari_ulang": 2, "rms": 0.9729, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1009, "T": 10.0, "n_cari_ulang": 2, "rms": 0.8659, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1010, "T": 10.0, "n_cari_ulang": 0, "rms": 1.8914, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
-{"metode": "grid_rt", "seed": 1010, "T": 10.0, "n_cari_ulang": 0, "rms": 1.133, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1010, "T": 10.0, "n_cari_ulang": 0, "rms": 0.7742, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1010, "T": 10.0, "n_cari_ulang": 0, "rms": 1.0029, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1010, "T": 10.0, "n_cari_ulang": 0, "rms": 0.7212, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1011, "T": 10.0, "n_cari_ulang": 3, "rms": 2.3596, "tp": 22, "fp": 7, "fn": 8, "P": 0.759, "R": 0.733}
-{"metode": "grid_rt", "seed": 1011, "T": 10.0, "n_cari_ulang": 3, "rms": 1.7901, "tp": 29, "fp": 2, "fn": 1, "P": 0.935, "R": 0.967}
-{"metode": "grid_offline", "seed": 1011, "T": 10.0, "n_cari_ulang": 3, "rms": 1.4284, "tp": 29, "fp": 2, "fn": 1, "P": 0.935, "R": 0.967}
-{"metode": "grid_kalman_rt", "seed": 1011, "T": 10.0, "n_cari_ulang": 3, "rms": 1.0087, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1011, "T": 10.0, "n_cari_ulang": 3, "rms": 0.7785, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1012, "T": 10.0, "n_cari_ulang": 2, "rms": 1.8187, "tp": 23, "fp": 5, "fn": 7, "P": 0.821, "R": 0.767}
-{"metode": "grid_rt", "seed": 1012, "T": 10.0, "n_cari_ulang": 2, "rms": 1.2113, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_offline", "seed": 1012, "T": 10.0, "n_cari_ulang": 2, "rms": 0.969, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1012, "T": 10.0, "n_cari_ulang": 2, "rms": 0.9101, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1012, "T": 10.0, "n_cari_ulang": 2, "rms": 0.6399, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1013, "T": 10.0, "n_cari_ulang": 0, "rms": 1.9631, "tp": 26, "fp": 6, "fn": 4, "P": 0.812, "R": 0.867}
-{"metode": "grid_rt", "seed": 1013, "T": 10.0, "n_cari_ulang": 0, "rms": 0.8682, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1013, "T": 10.0, "n_cari_ulang": 0, "rms": 0.6962, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1013, "T": 10.0, "n_cari_ulang": 0, "rms": 0.7185, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1013, "T": 10.0, "n_cari_ulang": 0, "rms": 0.6156, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1014, "T": 10.0, "n_cari_ulang": 4, "rms": 1.9208, "tp": 27, "fp": 4, "fn": 3, "P": 0.871, "R": 0.9}
-{"metode": "grid_rt", "seed": 1014, "T": 10.0, "n_cari_ulang": 4, "rms": 1.7949, "tp": 29, "fp": 0, "fn": 1, "P": 1.0, "R": 0.967}
-{"metode": "grid_offline", "seed": 1014, "T": 10.0, "n_cari_ulang": 4, "rms": 1.5635, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1014, "T": 10.0, "n_cari_ulang": 4, "rms": 0.8651, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1014, "T": 10.0, "n_cari_ulang": 4, "rms": 0.6332, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1015, "T": 10.0, "n_cari_ulang": 1, "rms": 2.1105, "tp": 23, "fp": 5, "fn": 7, "P": 0.821, "R": 0.767}
-{"metode": "grid_rt", "seed": 1015, "T": 10.0, "n_cari_ulang": 1, "rms": 1.0184, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1015, "T": 10.0, "n_cari_ulang": 1, "rms": 1.0562, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1015, "T": 10.0, "n_cari_ulang": 1, "rms": 0.9271, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1015, "T": 10.0, "n_cari_ulang": 1, "rms": 0.7675, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1016, "T": 10.0, "n_cari_ulang": 1, "rms": 2.012, "tp": 28, "fp": 3, "fn": 2, "P": 0.903, "R": 0.933}
-{"metode": "grid_rt", "seed": 1016, "T": 10.0, "n_cari_ulang": 1, "rms": 1.0785, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1016, "T": 10.0, "n_cari_ulang": 1, "rms": 1.0001, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1016, "T": 10.0, "n_cari_ulang": 1, "rms": 0.992, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1016, "T": 10.0, "n_cari_ulang": 1, "rms": 0.7026, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1017, "T": 10.0, "n_cari_ulang": 7, "rms": 3.0705, "tp": 23, "fp": 7, "fn": 7, "P": 0.767, "R": 0.767}
-{"metode": "grid_rt", "seed": 1017, "T": 10.0, "n_cari_ulang": 7, "rms": 3.2849, "tp": 26, "fp": 5, "fn": 4, "P": 0.839, "R": 0.867}
-{"metode": "grid_offline", "seed": 1017, "T": 10.0, "n_cari_ulang": 7, "rms": 3.0915, "tp": 26, "fp": 5, "fn": 4, "P": 0.839, "R": 0.867}
-{"metode": "grid_kalman_rt", "seed": 1017, "T": 10.0, "n_cari_ulang": 7, "rms": 1.1987, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1017, "T": 10.0, "n_cari_ulang": 7, "rms": 0.9768, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1018, "T": 10.0, "n_cari_ulang": 2, "rms": 2.4438, "tp": 23, "fp": 8, "fn": 7, "P": 0.742, "R": 0.767}
-{"metode": "grid_rt", "seed": 1018, "T": 10.0, "n_cari_ulang": 2, "rms": 1.4682, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_offline", "seed": 1018, "T": 10.0, "n_cari_ulang": 2, "rms": 1.2095, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1018, "T": 10.0, "n_cari_ulang": 2, "rms": 1.1925, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1018, "T": 10.0, "n_cari_ulang": 2, "rms": 0.9628, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1019, "T": 10.0, "n_cari_ulang": 2, "rms": 1.6064, "tp": 26, "fp": 2, "fn": 4, "P": 0.929, "R": 0.867}
-{"metode": "grid_rt", "seed": 1019, "T": 10.0, "n_cari_ulang": 2, "rms": 1.1945, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1019, "T": 10.0, "n_cari_ulang": 2, "rms": 1.0906, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1019, "T": 10.0, "n_cari_ulang": 2, "rms": 0.8693, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1019, "T": 10.0, "n_cari_ulang": 2, "rms": 0.7579, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1020, "T": 10.0, "n_cari_ulang": 3, "rms": 1.9793, "tp": 27, "fp": 4, "fn": 3, "P": 0.871, "R": 0.9}
-{"metode": "grid_rt", "seed": 1020, "T": 10.0, "n_cari_ulang": 3, "rms": 1.5316, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1020, "T": 10.0, "n_cari_ulang": 3, "rms": 1.3931, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1020, "T": 10.0, "n_cari_ulang": 3, "rms": 1.2124, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1020, "T": 10.0, "n_cari_ulang": 3, "rms": 1.0793, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1021, "T": 10.0, "n_cari_ulang": 2, "rms": 2.1042, "tp": 24, "fp": 7, "fn": 6, "P": 0.774, "R": 0.8}
-{"metode": "grid_rt", "seed": 1021, "T": 10.0, "n_cari_ulang": 2, "rms": 1.6263, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_offline", "seed": 1021, "T": 10.0, "n_cari_ulang": 2, "rms": 1.3479, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1021, "T": 10.0, "n_cari_ulang": 2, "rms": 1.0516, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1021, "T": 10.0, "n_cari_ulang": 2, "rms": 0.8167, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1022, "T": 10.0, "n_cari_ulang": 3, "rms": 1.6903, "tp": 24, "fp": 6, "fn": 6, "P": 0.8, "R": 0.8}
-{"metode": "grid_rt", "seed": 1022, "T": 10.0, "n_cari_ulang": 3, "rms": 1.5138, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_offline", "seed": 1022, "T": 10.0, "n_cari_ulang": 3, "rms": 1.2887, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1022, "T": 10.0, "n_cari_ulang": 3, "rms": 0.9689, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1022, "T": 10.0, "n_cari_ulang": 3, "rms": 0.6997, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1023, "T": 10.0, "n_cari_ulang": 4, "rms": 2.0113, "tp": 25, "fp": 3, "fn": 5, "P": 0.893, "R": 0.833}
-{"metode": "grid_rt", "seed": 1023, "T": 10.0, "n_cari_ulang": 4, "rms": 1.8674, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1023, "T": 10.0, "n_cari_ulang": 4, "rms": 1.5377, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1023, "T": 10.0, "n_cari_ulang": 4, "rms": 1.3431, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1023, "T": 10.0, "n_cari_ulang": 4, "rms": 1.1559, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1024, "T": 10.0, "n_cari_ulang": 2, "rms": 1.9933, "tp": 24, "fp": 5, "fn": 6, "P": 0.828, "R": 0.8}
-{"metode": "grid_rt", "seed": 1024, "T": 10.0, "n_cari_ulang": 2, "rms": 1.1217, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_offline", "seed": 1024, "T": 10.0, "n_cari_ulang": 2, "rms": 1.009, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1024, "T": 10.0, "n_cari_ulang": 2, "rms": 1.0029, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1024, "T": 10.0, "n_cari_ulang": 2, "rms": 0.7454, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1025, "T": 10.0, "n_cari_ulang": 3, "rms": 2.0198, "tp": 28, "fp": 3, "fn": 2, "P": 0.903, "R": 0.933}
-{"metode": "grid_rt", "seed": 1025, "T": 10.0, "n_cari_ulang": 3, "rms": 1.15, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1025, "T": 10.0, "n_cari_ulang": 3, "rms": 0.9851, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1025, "T": 10.0, "n_cari_ulang": 3, "rms": 0.931, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1025, "T": 10.0, "n_cari_ulang": 3, "rms": 0.7151, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1026, "T": 10.0, "n_cari_ulang": 2, "rms": 2.5393, "tp": 21, "fp": 7, "fn": 9, "P": 0.75, "R": 0.7}
-{"metode": "grid_rt", "seed": 1026, "T": 10.0, "n_cari_ulang": 2, "rms": 1.2081, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_offline", "seed": 1026, "T": 10.0, "n_cari_ulang": 2, "rms": 1.1017, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1026, "T": 10.0, "n_cari_ulang": 2, "rms": 1.0142, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1026, "T": 10.0, "n_cari_ulang": 2, "rms": 0.6871, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1027, "T": 10.0, "n_cari_ulang": 2, "rms": 1.0098, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_rt", "seed": 1027, "T": 10.0, "n_cari_ulang": 2, "rms": 1.372, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_offline", "seed": 1027, "T": 10.0, "n_cari_ulang": 2, "rms": 1.2639, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1027, "T": 10.0, "n_cari_ulang": 2, "rms": 1.0753, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1027, "T": 10.0, "n_cari_ulang": 2, "rms": 1.0282, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1028, "T": 10.0, "n_cari_ulang": 2, "rms": 2.9913, "tp": 18, "fp": 10, "fn": 12, "P": 0.643, "R": 0.6}
-{"metode": "grid_rt", "seed": 1028, "T": 10.0, "n_cari_ulang": 2, "rms": 1.4136, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1028, "T": 10.0, "n_cari_ulang": 2, "rms": 1.5954, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1028, "T": 10.0, "n_cari_ulang": 2, "rms": 1.2246, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_offline", "seed": 1028, "T": 10.0, "n_cari_ulang": 2, "rms": 0.9851, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "no_correction", "seed": 1029, "T": 10.0, "n_cari_ulang": 1, "rms": 2.7538, "tp": 19, "fp": 13, "fn": 11, "P": 0.594, "R": 0.633}
-{"metode": "grid_rt", "seed": 1029, "T": 10.0, "n_cari_ulang": 1, "rms": 1.2399, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_offline", "seed": 1029, "T": 10.0, "n_cari_ulang": 1, "rms": 1.0583, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
-{"metode": "grid_kalman_rt", "seed": 1029, "T": 10.0, "n_cari_ulang": 1, "rms": 1.1236, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
-{"metode": "grid_kalman_offline", "seed": 1029, "T": 10.0, "n_cari_ulang": 1, "rms": 0.9044, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1001, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 2.291457032450035, "tp": 26, "fp": 6, "fn": 4, "P": 0.812, "R": 0.867}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1001, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.992930192147506, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1001, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.7544277161096877, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1001, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 1.039879965764769, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1001, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.9313727331270858, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1001, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 2.291457032450035, "tp": 26, "fp": 5, "fn": 4, "P": 0.839, "R": 0.867}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1001, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.992930192147506, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1001, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.7544277161096877, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1001, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 1.039879965764769, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1001, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.9313727331270858, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1000, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.8873462361524567, "tp": 24, "fp": 6, "fn": 6, "P": 0.8, "R": 0.8}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1000, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1034248367214823, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1000, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1861397409463763, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1000, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.9941087577994201, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1000, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.8682522853652351, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1000, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.8873462361524567, "tp": 24, "fp": 6, "fn": 6, "P": 0.8, "R": 0.8}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1000, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1034248367214823, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1000, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1861397409463763, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1000, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.9941087577994201, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1000, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.8682522853652351, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1002, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.0291298548677363, "tp": 23, "fp": 8, "fn": 7, "P": 0.742, "R": 0.767}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1002, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.2775473584976074, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1002, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.2743436747962293, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1002, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0422582245250476, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1002, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.8695814271064731, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1002, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.0291298548677363, "tp": 23, "fp": 8, "fn": 7, "P": 0.742, "R": 0.767}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1002, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.2775473584976074, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1002, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.2743436747962293, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1002, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0422582245250476, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1002, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.8695814271064731, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1003, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 2.8357851747465603, "tp": 22, "fp": 5, "fn": 8, "P": 0.815, "R": 0.733}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1003, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 2.3212411772290498, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1003, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 2.1870177572409095, "tp": 28, "fp": 2, "fn": 2, "P": 0.933, "R": 0.933}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1003, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.0324494624830405, "tp": 29, "fp": 2, "fn": 1, "P": 0.935, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1003, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 0.8632583323674187, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1003, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 2.8357851747465603, "tp": 22, "fp": 5, "fn": 8, "P": 0.815, "R": 0.733}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1003, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 2.3212411772290498, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1003, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 2.1870177572409095, "tp": 28, "fp": 3, "fn": 2, "P": 0.903, "R": 0.933}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1003, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.0324494624830405, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1003, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 0.8632583323674187, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1005, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 1.44519882106283, "tp": 29, "fp": 0, "fn": 1, "P": 1.0, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1005, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.9471541168576038, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1005, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.7768084205311436, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1005, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.9076897557724204, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1005, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.815301729762713, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1005, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 1.44519882106283, "tp": 29, "fp": 0, "fn": 1, "P": 1.0, "R": 0.967}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1005, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.9471541168576038, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1005, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.7768084205311436, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1005, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.9076897557724204, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1005, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.815301729762713, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1004, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 2.0754871952669562, "tp": 27, "fp": 2, "fn": 3, "P": 0.931, "R": 0.9}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1004, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.3551048480980938, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1004, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.252506736557487, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1004, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.9073090084051529, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1004, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.7036599730658015, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1004, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 2.0754871952669562, "tp": 27, "fp": 4, "fn": 3, "P": 0.871, "R": 0.9}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1004, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.3551048480980938, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1004, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.252506736557487, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1004, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.9073090084051529, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1004, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.7036599730658015, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1006, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.9539649731302893, "tp": 24, "fp": 7, "fn": 6, "P": 0.774, "R": 0.8}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1006, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.4882234384820974, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1006, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.3183785892066588, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1006, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.9915038202335441, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1006, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.7050126148075493, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1006, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.9539649731302893, "tp": 24, "fp": 6, "fn": 6, "P": 0.8, "R": 0.8}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1006, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.4882234384820974, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1006, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.3183785892066588, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1006, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.9915038202335441, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1006, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.7050126148075493, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1007, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.910277952105264, "tp": 26, "fp": 4, "fn": 4, "P": 0.867, "R": 0.867}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1007, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.8368754877459026, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1007, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.6329473159113894, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1007, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.9639788247233478, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1007, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.8526010449706857, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1007, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.910277952105264, "tp": 26, "fp": 3, "fn": 4, "P": 0.897, "R": 0.867}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1007, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.8368754877459026, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1007, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.6329473159113894, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1007, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.9639788247233478, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1007, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.8526010449706857, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1008, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.6875544355609002, "tp": 26, "fp": 7, "fn": 4, "P": 0.788, "R": 0.867}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1008, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.2449884972686363, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1008, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.027537608142449, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1008, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.0043743925233324, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1008, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.6615396631884221, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1008, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.6875544355609002, "tp": 26, "fp": 7, "fn": 4, "P": 0.788, "R": 0.867}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1008, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.2449884972686363, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1008, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.027537608142449, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1008, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.0043743925233324, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1008, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.6615396631884221, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1010, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 1.8917301804970499, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1010, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 1.1303875306385391, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1010, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 0.7589499699135844, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1010, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 1.0005912485222974, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1010, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 0.7050817038708391, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1010, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 1.8917301804970499, "tp": 29, "fp": 2, "fn": 1, "P": 0.935, "R": 0.967}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1010, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 1.1303875306385391, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1010, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 0.7589499699135844, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1010, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 1.0005912485222974, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1010, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 0.7050817038708391, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1009, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.4659481808603436, "tp": 19, "fp": 11, "fn": 11, "P": 0.633, "R": 0.633}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1009, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.2756356426462667, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1009, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1277373110155935, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1009, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.9872176936770374, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1009, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.8757392140245718, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1009, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.4659481808603436, "tp": 19, "fp": 11, "fn": 11, "P": 0.633, "R": 0.633}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1009, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.2756356426462667, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1009, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1277373110155935, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1009, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.9872176936770374, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1009, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.8757392140245718, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1011, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 2.3595380435520568, "tp": 22, "fp": 7, "fn": 8, "P": 0.759, "R": 0.733}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1011, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.7795006574502876, "tp": 29, "fp": 2, "fn": 1, "P": 0.935, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1011, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.424065200902787, "tp": 29, "fp": 3, "fn": 1, "P": 0.906, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1011, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.9980477748971663, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1011, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.7733169440618046, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1011, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 2.3595380435520568, "tp": 22, "fp": 9, "fn": 8, "P": 0.71, "R": 0.733}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1011, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.7795006574502876, "tp": 29, "fp": 2, "fn": 1, "P": 0.935, "R": 0.967}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1011, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.424065200902787, "tp": 29, "fp": 2, "fn": 1, "P": 0.935, "R": 0.967}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1011, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.9980477748971663, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1011, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.7733169440618046, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1012, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.8189097811428343, "tp": 23, "fp": 5, "fn": 7, "P": 0.821, "R": 0.767}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1012, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.214750141396235, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1012, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.9675332279259085, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1012, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.9121137048575189, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1012, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.6381524645905492, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1012, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.8189097811428343, "tp": 23, "fp": 5, "fn": 7, "P": 0.821, "R": 0.767}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1012, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.214750141396235, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1012, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.9675332279259085, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1012, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.9121137048575189, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1012, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.6381524645905492, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1013, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 1.9635747649742121, "tp": 26, "fp": 6, "fn": 4, "P": 0.812, "R": 0.867}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1013, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 0.8870399466409461, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1013, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 0.7140833275657539, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1013, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 0.7352033178638184, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1013, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 0.6347337862128986, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1013, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 1.9635747649742121, "tp": 26, "fp": 6, "fn": 4, "P": 0.812, "R": 0.867}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1013, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 0.8870399466409461, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1013, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 0.7140833275657539, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1013, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 0.7352033178638184, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1013, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 0, "rms": 0.6347337862128986, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1014, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.9206265270956333, "tp": 27, "fp": 4, "fn": 3, "P": 0.871, "R": 0.9}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1014, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.7953988205609233, "tp": 29, "fp": 0, "fn": 1, "P": 1.0, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1014, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.562774554314284, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1014, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 0.8764921862430085, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1014, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 0.655488912209019, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1014, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.9206265270956333, "tp": 27, "fp": 3, "fn": 3, "P": 0.9, "R": 0.9}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1014, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.7953988205609233, "tp": 29, "fp": 0, "fn": 1, "P": 1.0, "R": 0.967}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1014, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.562774554314284, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1014, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 0.8764921862430085, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1014, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 0.655488912209019, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1015, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 2.110425097463645, "tp": 23, "fp": 6, "fn": 7, "P": 0.793, "R": 0.767}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1015, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 1.0354165142868066, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1015, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 1.0845436731759721, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1015, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.9460353689865023, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1015, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.8408438383262864, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1015, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 2.110425097463645, "tp": 23, "fp": 5, "fn": 7, "P": 0.821, "R": 0.767}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1015, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 1.0354165142868066, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1015, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 1.0845436731759721, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1015, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.9460353689865023, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1015, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.8408438383262864, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1016, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 2.0119285109087275, "tp": 28, "fp": 3, "fn": 2, "P": 0.903, "R": 0.933}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1016, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 1.0682095892109977, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1016, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 1.0106175389839969, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1016, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.9834786115991033, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1016, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.7421117252220257, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1016, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 2.0119285109087275, "tp": 28, "fp": 3, "fn": 2, "P": 0.903, "R": 0.933}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1016, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 1.0682095892109977, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1016, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 1.0106175389839969, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1016, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.9834786115991033, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1016, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 1, "rms": 0.7421117252220257, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1017, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 7, "rms": 3.070182945453324, "tp": 23, "fp": 8, "fn": 7, "P": 0.742, "R": 0.767}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1017, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 7, "rms": 3.282648418214233, "tp": 26, "fp": 5, "fn": 4, "P": 0.839, "R": 0.867}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1017, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 7, "rms": 3.0924133898020956, "tp": 26, "fp": 4, "fn": 4, "P": 0.867, "R": 0.867}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1017, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 7, "rms": 1.0791671431625298, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1017, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 7, "rms": 0.7402952241915131, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1017, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 7, "rms": 3.070182945453324, "tp": 23, "fp": 10, "fn": 7, "P": 0.697, "R": 0.767}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1017, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 7, "rms": 3.282648418214233, "tp": 26, "fp": 5, "fn": 4, "P": 0.839, "R": 0.867}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1017, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 7, "rms": 3.0924133898020956, "tp": 26, "fp": 5, "fn": 4, "P": 0.839, "R": 0.867}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1017, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 7, "rms": 1.0791671431625298, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1017, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 7, "rms": 0.7402952241915131, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1019, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.606319053558798, "tp": 26, "fp": 2, "fn": 4, "P": 0.929, "R": 0.867}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1019, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1916637725712416, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1019, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0881317404365474, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1019, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.8665482821711863, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1019, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.757107930270648, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1019, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.606319053558798, "tp": 27, "fp": 2, "fn": 3, "P": 0.931, "R": 0.9}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1019, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1916637725712416, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1019, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0881317404365474, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1019, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.8665482821711863, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1019, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.757107930270648, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1018, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.4443769894531138, "tp": 21, "fp": 7, "fn": 9, "P": 0.75, "R": 0.7}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1018, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.4616751234074128, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1018, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.2088032386054373, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1018, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1853161655879143, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1018, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.9619159707172696, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1018, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.4443769894531138, "tp": 22, "fp": 8, "fn": 8, "P": 0.733, "R": 0.733}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1018, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.4616751234074128, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1018, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.2088032386054373, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1018, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1853161655879143, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1018, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.9619159707172696, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1020, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.9791221345644145, "tp": 27, "fp": 4, "fn": 3, "P": 0.871, "R": 0.9}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1020, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.5245625292059244, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1020, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.3923949080281386, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1020, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.2053205519216084, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1020, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.0785180518704474, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1020, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.9791221345644145, "tp": 27, "fp": 5, "fn": 3, "P": 0.844, "R": 0.9}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1020, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.5245625292059244, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1020, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.3923949080281386, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1020, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.2053205519216084, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1020, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.0785180518704474, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1021, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.1040756990479688, "tp": 24, "fp": 11, "fn": 6, "P": 0.686, "R": 0.8}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1021, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.620064801838807, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1021, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.3438716920898195, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1021, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.04623532882591, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1021, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.8096394217226822, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1021, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.1040756990479688, "tp": 24, "fp": 11, "fn": 6, "P": 0.686, "R": 0.8}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1021, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.620064801838807, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1021, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.3438716920898195, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1021, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.04623532882591, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1021, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.8096394217226822, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1023, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 2.011769505831114, "tp": 26, "fp": 2, "fn": 4, "P": 0.929, "R": 0.867}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1023, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.8686620367145483, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1023, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.541167993886702, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1023, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.3478135850963384, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1023, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.1604197791896824, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1023, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 2.011769505831114, "tp": 26, "fp": 3, "fn": 4, "P": 0.897, "R": 0.867}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1023, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.8686620367145483, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1023, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.541167993886702, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1023, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.3478135850963384, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1023, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 4, "rms": 1.1604197791896824, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1022, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.690437622625163, "tp": 24, "fp": 4, "fn": 6, "P": 0.857, "R": 0.8}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1022, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.5128104036427679, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1022, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.2877362146436766, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1022, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.9652072132497831, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1022, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.6955943058980315, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1022, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.690437622625163, "tp": 24, "fp": 4, "fn": 6, "P": 0.857, "R": 0.8}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1022, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.5128104036427679, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1022, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 1.2877362146436766, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1022, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.9652072132497831, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1022, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 3, "rms": 0.6955943058980315, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1024, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.9932654058341366, "tp": 25, "fp": 5, "fn": 5, "P": 0.833, "R": 0.833}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1024, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1283399185339342, "tp": 29, "fp": 2, "fn": 1, "P": 0.935, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1024, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0131545387905498, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1024, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0063949702816897, "tp": 29, "fp": 2, "fn": 1, "P": 0.935, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1024, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.7460565463252724, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1024, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.9932654058341366, "tp": 24, "fp": 6, "fn": 6, "P": 0.8, "R": 0.8}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1024, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1283399185339342, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1024, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0131545387905498, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1024, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0063949702816897, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1024, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.7460565463252724, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1025, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.019568274253637, "tp": 28, "fp": 4, "fn": 2, "P": 0.875, "R": 0.933}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1025, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1310994094291598, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1025, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.9637407746364003, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1025, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0513822274010804, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1025, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.8805247556230928, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1025, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.019568274253637, "tp": 28, "fp": 2, "fn": 2, "P": 0.933, "R": 0.933}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1025, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1310994094291598, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1025, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.9637407746364003, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1025, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0513822274010804, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1025, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.8805247556230928, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1026, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.539017570033611, "tp": 21, "fp": 7, "fn": 9, "P": 0.75, "R": 0.7}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1026, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.21554038763026, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1026, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1138188375538498, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1026, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0223065059466416, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1026, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.7054588331692612, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1026, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.539017570033611, "tp": 21, "fp": 7, "fn": 9, "P": 0.75, "R": 0.7}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1026, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.21554038763026, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1026, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.1138188375538498, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1026, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0223065059466416, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1026, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.7054588331692612, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1027, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0099799630466784, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1027, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.3671327914102405, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1027, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.2628587093266472, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1027, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0703408941827142, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1027, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.026361789937432, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1027, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0099799630466784, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1027, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.3671327914102405, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1027, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.2628587093266472, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1027, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.0703408941827142, "tp": 30, "fp": 1, "fn": 0, "P": 0.968, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1027, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.026361789937432, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1028, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.9915720209431598, "tp": 18, "fp": 10, "fn": 12, "P": 0.643, "R": 0.6}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1028, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.4150456378657847, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1028, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.5991071414044533, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1028, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.2216053478555056, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1028, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.985308540747652, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1028, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.9915720209431598, "tp": 18, "fp": 12, "fn": 12, "P": 0.6, "R": 0.6}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1028, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.4150456378657847, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1028, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.5991071414044533, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1028, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.2216053478555056, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1028, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.985308540747652, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "bot", "metode": "no_correction", "seed": 1029, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.7539288840298983, "tp": 18, "fp": 13, "fn": 12, "P": 0.581, "R": 0.6}
+{"pelacak": "bot", "metode": "grid_rt", "seed": 1029, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.8079936237906884, "tp": 29, "fp": 0, "fn": 1, "P": 1.0, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_offline", "seed": 1029, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.5634733008651915, "tp": 28, "fp": 2, "fn": 2, "P": 0.933, "R": 0.933}
+{"pelacak": "bot", "metode": "grid_kalman_rt", "seed": 1029, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.129281068470005, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "bot", "metode": "grid_kalman_offline", "seed": 1029, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.9057640699422301, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}
+{"pelacak": "buku", "metode": "no_correction", "seed": 1029, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 2.7539288840298983, "tp": 18, "fp": 13, "fn": 12, "P": 0.581, "R": 0.6}
+{"pelacak": "buku", "metode": "grid_rt", "seed": 1029, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.8079936237906884, "tp": 29, "fp": 0, "fn": 1, "P": 1.0, "R": 0.967}
+{"pelacak": "buku", "metode": "grid_offline", "seed": 1029, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.5634733008651915, "tp": 28, "fp": 2, "fn": 2, "P": 0.933, "R": 0.933}
+{"pelacak": "buku", "metode": "grid_kalman_rt", "seed": 1029, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 1.129281068470005, "tp": 29, "fp": 1, "fn": 1, "P": 0.967, "R": 0.967}
+{"pelacak": "buku", "metode": "grid_kalman_offline", "seed": 1029, "T": 10, "R_kalman": 0.1629, "n_range_time": 45, "n_cari_ulang": 2, "rms": 0.9057640699422301, "tp": 30, "fp": 0, "fn": 0, "P": 1.0, "R": 1.0}

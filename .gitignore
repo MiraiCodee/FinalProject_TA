@@ -13,3 +13,6 @@ pemetaan/simulasi/gazebo/models/*/materials/
 __pycache__/
 *.pyc
 .venv/
+pemetaan/data/data_acuan/uji_lengkap/
+pemetaan/data/data_acuan/HASIL_PERBANDINGAN.md
+pemetaan/data/data_acuan/semua_seed.jsonl
